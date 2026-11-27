@@ -216,97 +216,351 @@ details[open]>:not(summary){animation:fade .35s ease both}
  .svc input:checked+label,details[open]>:not(summary){animation:none}
  .cta:hover,.svc:hover,.foto:hover img,.hero figure:hover img{transform:none}
 }
+
+/* ===== v7: recuadros vivos, estrellas que giran y bloque de análisis ===== */
+.tag .sep{animation:spin 8s linear infinite;will-change:transform}
+.tag .sep+.sep,.tag .sep:last-of-type{animation-direction:reverse;animation-duration:10s}
+.cifra,.frase,.caja{position:relative;transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease}
+.cifra::after,.frase::after,.caja::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lima);transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cifra.on,.frase.on,.caja.on{transform:translateY(-3px);box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+.cifra.on::after,.frase.on::after,.caja.on::after{transform:scaleY(1)}
+@media (hover:hover){
+ .cifra:hover,.frase:hover,.caja:hover{transform:translateY(-3px);box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+ .cifra:hover::after,.frase:hover::after,.caja:hover::after{transform:scaleY(1)}
+}
+/* ===== v8: selector de idioma ===== */
+.lang{position:relative;flex:none}
+.lang>button{display:flex;align-items:center;gap:5px;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 8px;min-height:34px;cursor:pointer;color:var(--blanco);font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.04em;transition:border-color .2s ease}
+.flag{width:20px;height:14px;display:block;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.lang ul{position:absolute;right:0;top:calc(100% + 10px);background:var(--ink);border:2px solid var(--lima);list-style:none;margin:0;padding:6px;display:grid;gap:2px;min-width:160px;z-index:40;box-shadow:6px 6px 0 rgba(0,0,0,.45);animation:fade .2s ease both}
+.lang li button{display:flex;gap:10px;align-items:center;width:100%;background:transparent;border:0;color:var(--blanco);font-family:var(--mono);font-size:13px;padding:8px 10px;min-height:40px;cursor:pointer;text-align:left}
+.lang li button[aria-current="true"]{color:var(--lima);font-weight:700}
+.lang li button:focus-visible,.lang>button:focus-visible{outline:2px solid var(--blanco);outline-offset:2px}
+@media (hover:hover){.lang>button:hover{border-color:var(--lima)}.lang li button:hover{background:rgba(227,232,28,.14)}}
+@media (max-width:480px){.lang>button{padding:4px 5px;min-height:32px}.lang .lc{display:none}}
+.analisis{background:var(--lima);color:var(--ink);padding:16px;display:grid;gap:10px}
+.analisis h3{color:var(--ink);font-size:17px;display:flex;gap:8px;align-items:center}
+.analisis h3 .star{background:var(--rojo);width:16px;height:16px;animation:spin 9s linear infinite}
+.analisis p{font-size:14px}
+.analisis .gratis{display:inline-block;background:var(--ink);color:var(--lima);font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:12px;padding:4px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px;min-height:44px;padding:10px 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .18s ease}
+.chips button::before{content:"+ "}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--lima)}
+.chips button[aria-pressed="true"]::before{content:"✓ "}
+.chips button:active{transform:scale(.95)}
+@media (hover:hover){.chips button:hover{background:rgba(11,10,20,.12)}.chips button[aria-pressed="true"]:hover{background:var(--ink)}}
+@media (prefers-reduced-motion:reduce){
+ .tag .sep,.analisis h3 .star{animation:none}
+ .cifra,.frase,.caja,.cifra::after,.frase::after,.caja::after{transition:none}
+}
+.sep.ig{background:var(--blanco)}
 </style>
 
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="f-es" viewBox="0 0 30 20"><rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/></symbol>
+ <symbol id="f-en" viewBox="0 0 30 20"><clipPath id="clipUS"><path d="M0,0H30L0,20Z"/></clipPath><clipPath id="clipUK"><path d="M30,0V20H0Z"/></clipPath><g clip-path="url(#clipUS)"><rect width="30" height="20" fill="#fff"/><path d="M0,.77H30M0,3.85H30M0,6.92H30M0,10H30M0,13.08H30M0,16.15H30M0,19.23H30" stroke="#B22234" stroke-width="1.54"/><rect width="13" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.5" cy="2.3" r=".55"/><circle cx="6.5" cy="2.3" r=".55"/><circle cx="10.5" cy="2.3" r=".55"/><circle cx="4.5" cy="5.4" r=".55"/><circle cx="8.5" cy="5.4" r=".55"/><circle cx="2.5" cy="8.5" r=".55"/><circle cx="6.5" cy="8.5" r=".55"/><circle cx="10.5" cy="8.5" r=".55"/></g></g><g clip-path="url(#clipUK)"><g transform="scale(.5)"><rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40M60,0 0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 60,40M60,0 0,40" stroke="#C8102E" stroke-width="3"/><path d="M30,0v40M0,20h60" stroke="#fff" stroke-width="12"/><path d="M30,0v40M0,20h60" stroke="#C8102E" stroke-width="7"/></g></g><path d="M30,0L0,20" stroke="#fff" stroke-width=".6"/></symbol>
+ <symbol id="f-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009C3B"/><path d="M15,2.5 27,10 15,17.5 3,10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6,9.2q4.4-1.4 8.8,1.6" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
+ <symbol id="f-de" viewBox="0 0 30 18"><rect width="30" height="6" fill="#000"/><rect y="6" width="30" height="6" fill="#DD0000"/><rect y="12" width="30" height="6" fill="#FFCE00"/></symbol>
+ <symbol id="f-fr" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></symbol>
+</svg>
 <nav class="top" aria-label="Principal"><div class="row">
-  <a class="brand" id="brand" href="#top" aria-label="Reactivxs, ir al inicio"><img src="fotos/flor.png" alt="" width="38" height="38"><span class="nombre" aria-hidden="true"><b>REACTIVXS</b></span></a>
-  <div class="links"><a href="#sec-servicios">Servicios</a><a href="#sec-trabajo">Principios</a><a href="#sec-aliadxs">Aliadxs</a></div>
-  <a class="cta navcta" href="#cotizar">Cotizá</a>
+  <a class="brand" id="brand" href="#top" aria-label="Reactivxs"><img src="fotos/flor.png" alt="" width="38" height="38"><span class="nombre" aria-hidden="true"><b>REACTIVXS</b></span></a>
+  <div class="links"><a href="#sec-servicios" data-i18n="nav1">Servicios</a><a href="#sec-trabajo" data-i18n="nav2">Principios</a><a href="#sec-aliadxs" data-i18n="nav3">Aliadxs</a></div>
+  <a class="cta navcta" href="#cotizar" data-i18n="cta">Cotizá</a>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Idioma / Language"><svg class="flag" aria-hidden="true"><use href="#f-es"/></svg><span class="lc">ES</span></button>
+    <ul id="langMenu" hidden></ul>
+  </div>
 </div></nav>
 <header class="band hero"><div class="in"><div class="txt">
   <div class="giro"><img class="logo" data-anim src="fotos/flor.png" alt="Logo de Reactivxs" width="84" height="84"></div>
-  <p class="tag">REACTIVXS <span class="sep" aria-hidden="true"></span> REDUCCIÓN DE RIESGOS Y DAÑOS <span class="sep" aria-hidden="true"></span> CALI</p>
-  <h1>El cuidado es revolución</h1>
-  <p>Somos una organización caleña que construye <b>estrategias de cuidado en torno al uso de sustancias psicoactivas</b>, con un enfoque técnico y comunitario. Trabajamos en la rumba, en la calle, en universidades, instituciones y espacios comunitarios.</p>
+  <p class="tag">REACTIVXS <span class="sep" aria-hidden="true"></span> <span data-i18n="tagmid">REDUCCIÓN DE RIESGOS Y DAÑOS</span> <span class="sep" aria-hidden="true"></span> CALI</p>
+  <h1 data-i18n="h1">El cuidado es revolución</h1>
+  <p data-i18n="intro">Somos una organización caleña que construye <b>estrategias de cuidado en torno al uso de sustancias psicoactivas</b>, con un enfoque técnico y comunitario. Trabajamos en la rumba, en la calle, en universidades, instituciones y espacios comunitarios.</p>
   <div class="cifras">
-    <div class="cifra"><b data-n="5" data-pre="+">+5</b><span>años en el territorio</span></div>
-    <div class="cifra"><b data-n="200" data-pre="+">+200</b><span>intervenciones</span></div>
-    <div class="cifra"><b data-n="9" data-pre="">9</b><span>personas en el equipo</span><span class="prof">Médicxs <span class="sep" aria-hidden="true"></span> Psicólogxs <span class="sep" aria-hidden="true"></span> Comunicadorxs <span class="sep" aria-hidden="true"></span> Químicxs puros y farmacéuticxs</span></div>
+    <div class="cifra"><b data-n="5" data-pre="+">+5</b><span data-i18n="c1">años en el territorio</span></div>
+    <div class="cifra"><b data-n="200" data-pre="+">+200</b><span data-i18n="c2">intervenciones</span></div>
+    <div class="cifra"><b data-n="9" data-pre="">9</b><span data-i18n="c3">personas en el equipo</span><span class="prof" id="profs"></span></div>
   </div>
-  <p class="frase">Cuidarse no es un privilegio, es un derecho que exigimos juntxs. Dignidad y raíz en el territorio, para pasarla más sabroso.</p>
+  <p class="frase" data-i18n="frase">Cuidarse no es un privilegio, es un derecho que exigimos juntxs. Dignidad y raíz en el territorio, para pasarla más sabroso.</p>
   </div>
   <figure><img fetchpriority="high" decoding="async" src="fotos/1.jpg" alt="Persona de espaldas con la camiseta de Reactivxs, reducción de riesgos y daños, y el hashtag #CuidadoEsRevolución en amarillo" width="1200" height="828"></figure>
 </div></header>
-<figure class="foto"><img src="fotos/3.jpg" alt="Equipo de Reactivxs en una plaza de mercado de Cali" loading="lazy" decoding="async" width="1440" height="810"><figcaption>El equipo</figcaption></figure>
+<figure class="foto"><img src="fotos/3.jpg" alt="Equipo de Reactivxs en una plaza de mercado de Cali" loading="lazy" decoding="async" width="1440" height="810"><figcaption data-i18n="cap1">El equipo</figcaption></figure>
 
 <section class="band b-rojo" id="sec-servicios"><div class="in stack">
-  <h2><span class="star"></span>Qué hacemos</h2>
-  <p class="hint">Toca un servicio para ver el detalle. Suma los que te interesen y arma tu combo.</p>
+  <h2><span class="star"></span><span data-i18n="h_serv">Qué hacemos</span></h2>
+  <p class="hint" data-i18n="hint_serv">Toca un servicio para ver el detalle. Suma los que te interesen y arma tu combo.</p>
   <div class="grid" id="servicios"></div>
 </div></section>
 
-<div class="duo"><figure class="foto"><img src="fotos/9.jpg" alt="Análisis de sustancias con reactivos colorimétricos" loading="lazy" decoding="async" width="1440" height="810"><figcaption>Análisis de sustancias</figcaption></figure><figure class="foto"><img src="fotos/13.jpg" alt="Análisis de una flor de cannabis" loading="lazy" decoding="async" width="1440" height="810"><figcaption>Protocolo de cannabis</figcaption></figure></div>
+<div class="duo"><figure class="foto"><img src="fotos/9.jpg" alt="Análisis de sustancias con reactivos colorimétricos" loading="lazy" decoding="async" width="1440" height="810"><figcaption data-i18n="cap2">Análisis de sustancias</figcaption></figure><figure class="foto"><img src="fotos/13.jpg" alt="Análisis de una flor de cannabis" loading="lazy" decoding="async" width="1440" height="810"><figcaption data-i18n="cap3">Protocolo de cannabis</figcaption></figure></div>
 <section class="band b-morado" id="sec-trabajo"><div class="in stack">
-  <h2><span class="star"></span>Cómo trabajamos</h2>
-  <p class="hint">Principios que orientan cada acompañamiento, formación e intervención.</p>
+  <h2><span class="star"></span><span data-i18n="h_trab">Cómo trabajamos</span></h2>
+  <p class="hint" data-i18n="hint_trab">Principios que orientan cada acompañamiento, formación e intervención.</p>
   <div id="principios"></div>
 </div></section>
 
-<figure class="foto"><img src="fotos/11.jpg" alt="Equipo de Reactivxs en una formación con microscopio" loading="lazy" decoding="async" width="1440" height="810"><figcaption>Formación y pedagogía</figcaption></figure>
+<figure class="foto"><img src="fotos/11.jpg" alt="Equipo de Reactivxs en una formación con microscopio" loading="lazy" decoding="async" width="1440" height="810"><figcaption data-i18n="cap4">Formación y pedagogía</figcaption></figure>
 <section class="band b-negro" id="sec-aliadxs"><div class="in stack">
-  <h2 style="color:var(--lima)">Mapa de aliadxs</h2>
+  <h2 style="color:var(--lima)" data-i18n="h_ali">Mapa de aliadxs</h2>
   <div class="tabs" id="tabs"></div>
   <div class="nodos" id="nodos" aria-live="polite"></div>
 </div></section>
 
-<figure class="foto"><img src="fotos/6.jpg" alt="Mano sobre mangos junto a la camiseta de Reactivxs" loading="lazy" decoding="async" width="1440" height="810"><figcaption>Raíz en el territorio</figcaption></figure>
+<figure class="foto"><img src="fotos/6.jpg" alt="Mano sobre mangos junto a la camiseta de Reactivxs" loading="lazy" decoding="async" width="1440" height="810"><figcaption data-i18n="cap5">Raíz en el territorio</figcaption></figure>
 <section class="band b-azul" id="cotizar"><div class="in stack">
-  <h2><span class="star"></span>Cómo contratarnos</h2>
+  <h2><span class="star"></span><span data-i18n="h_cot">Cómo contratarnos</span></h2>
   <div class="dos">
-    <div class="caja"><h3>En 3 pasos</h3><ol>
-      <li>Cuéntanos qué evento, espacio o proceso pedagógico tienes en mente.</li>
-      <li>Armamos una propuesta y una cotización a la medida.</li>
-      <li>Nos encontramos en el territorio y cuidamos juntxs.</li></ol></div>
-    <div class="caja"><h3>Nuestros mínimos</h3><ol>
-      <li>Somos un proyecto autogestionado: toda cotización cubre como mínimo los viáticos y la logística del equipo.</li>
-      <li>Análisis de sustancias y zonas de cuidado solo para personas mayores de edad.</li>
-      <li>Confidencialidad y trato sin discriminación.</li>
-      <li>Promovemos estrategias de cuidado, no el uso de sustancias.</li>
-      <li>No sustituimos servicios médicos: recomendamos tener primeros auxilios en el evento.</li></ol></div>
+    <div class="caja"><h3 data-i18n="pasos">En 3 pasos</h3><ol>
+      <li data-i18n="p1">Cuéntanos qué evento, espacio o proceso pedagógico tienes en mente.</li>
+      <li data-i18n="p2">Armamos una propuesta y una cotización a la medida.</li>
+      <li data-i18n="p3">Nos encontramos en el territorio y cuidamos juntxs.</li></ol></div>
+    <div class="caja"><h3 data-i18n="minimos">Nuestros mínimos</h3><ol>
+      <li data-i18n="m1">Somos un proyecto autogestionado: toda cotización cubre como mínimo los viáticos y la logística del equipo.</li>
+      <li data-i18n="m2">Análisis de sustancias y zonas de cuidado solo para personas mayores de edad.</li>
+      <li data-i18n="m3">Confidencialidad y trato sin discriminación.</li>
+      <li data-i18n="m4">Promovemos estrategias de cuidado, no el uso de sustancias.</li>
+      <li data-i18n="m5">No sustituimos servicios médicos: recomendamos tener primeros auxilios en el evento.</li></ol></div>
   </div>
   <div class="cotiza">
-    <h3>Cotizá con nosotrxs</h3>
+    <h3 data-i18n="cot_h">Cotizá con nosotrxs</h3>
     <p id="resumen2">El mensaje ya va escrito. Solo completas tus datos y envías.</p>
+    <div class="analisis" id="analisis">
+      <h3><span class="star" aria-hidden="true"></span><span data-i18n="an_h">¿Quieres analizar una sustancia?</span></h3>
+      <p><span class="gratis" data-i18n="an_badge">El análisis es totalmente gratuito</span></p>
+      <p><b data-i18n="an_dia">Todos los viernes en nuestra Dulcería 🍬</b></p>
+      <p data-i18n="an_p">Marca qué traes y lo sumamos a tu mensaje. Si quieres darnos un aporte voluntario, te lo recibimos con todo el cocoro, oís 💖</p>
+      <div class="chips" id="chips" role="group"></div>
+    </div>
     <div class="btns">
-      <a class="cta" id="mailCel" href="#">Correo desde tu celular</a>
-      <a class="cta" id="mailPc" href="#" target="_blank" rel="noopener">Correo desde tu PC</a>
+      <a class="cta" id="mailCel" href="#" data-i18n="btn_cel">Correo desde tu celular</a>
+      <a class="cta" id="mailPc" href="#" target="_blank" rel="noopener" data-i18n="btn_pc">Correo desde tu PC</a>
       <a class="cta alt" id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
   <div class="contacto">
     <div class="fila"><span>WhatsApp: <b>+57 323 523 1396</b></span></div>
-    <div class="fila"><span>Correo: <b id="mail">luladaderrd@gmail.com</b></span><button class="copy" id="copy" type="button">Copiar</button></div>
-    <div class="fila"><span>Instagram: <a href="https://www.instagram.com/colectivo.reactivxs/">@colectivo.reactivxs</a> y <a href="https://www.instagram.com/reactivxs/">@reactivxs</a></span></div>
-    <div class="fila"><span>Punto fijo: Calle 4c #35-15, Green House. Estamos todos los viernes.</span></div>
+    <div class="fila"><span><span data-i18n="lbl_mail">Correo:</span> <b id="mail">luladaderrd@gmail.com</b></span><button class="copy" id="copy" type="button" data-i18n="copy">Copiar</button></div>
+    <div class="fila"><span>Instagram: <a href="https://www.instagram.com/colectivo.reactivxs/">@colectivo.reactivxs</a> <span class="sep ig" aria-hidden="true"></span> <a href="https://www.instagram.com/reactivxs/">@reactivxs</a></span></div>
+    <div class="fila"><span data-i18n="punto">Punto fijo: Calle 4c #35-15, Green House. Estamos todos los viernes.</span></div>
   </div>
   <p class="slogan">#CuidadoEsRevolución</p>
 </div></section>
 
 <footer class="band b-negro foot"><div class="in">
   <img class="vxs" src="fotos/vxs-rojo.png" alt="Reactivxs" width="117" height="48" loading="lazy" decoding="async">
-  <p class="lugar"><span class="star" aria-hidden="true"></span>Reducción de riesgos y daños<span class="star" aria-hidden="true"></span>Cali, Colombia<span class="star" aria-hidden="true"></span></p>
-  <p class="legal">© <span id="anio">2026</span> Reactivxs, reducción de riesgos y daños. Todos los derechos reservados.</p>
+  <p class="lugar"><span class="star" aria-hidden="true"></span><span data-i18n="lugar1">Reducción de riesgos y daños</span><span class="star" aria-hidden="true"></span><span data-i18n="lugar2">Cali, Colombia</span><span class="star" aria-hidden="true"></span></p>
+  <p class="legal" id="legal">© 2026 Reactivxs, reducción de riesgos y daños. Todos los derechos reservados.</p>
 </div></footer>
 
 <div class="bar"><div class="row">
   <small id="resumen">Suma servicios para armar tu combo.</small>
   <a class="cta alt" id="cta" href="https://wa.me/573235231396" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="cta" id="mailAuto" href="#cotizar">Correo</a>
+  <a class="cta" id="mailAuto" href="#cotizar" data-i18n="bar_mail">Correo</a>
 </div></div>
 
 <script>
+const LANGS=[["es","Español"],["en","English"],["pt","Português"],["de","Deutsch"],["fr","Français"]];
+const T={
+es:{
+ title:"Reactivxs | Servicios de reducción de riesgos y daños",
+ profs:["Médicxs","Psicólogxs","Comunicadorxs","Químicxs puros y farmacéuticxs"],
+ dt:["Qué hacemos","Qué logras","Para quién"],sumar:"Sumar al combo",
+ groups:["RReD Cali","Festivales y eventos","Academia e instituciones","Aliadxs y redes"],
+ chips:["Polvo","Pepa","Papel","Flores"],chipsLabel:"Qué quieres analizar",
+ res_empty:"Suma servicios para armar tu combo.",res_combo:"Tu combo: ",svc1:"servicio",svcN:"servicios",an_gratis:"análisis gratis",
+ res2_def:"El mensaje ya va escrito. Solo completas tus datos y envías.",res2_sel:"Tu mensaje ya incluye: {x}. Solo completas tus datos y envías.",
+ copied:"Copiado",legal:"© {y} Reactivxs, reducción de riesgos y daños. Todos los derechos reservados.",
+ m:{hola:"Hola Reactivxs 💜",cot_sel:"Quiero cotizar estos servicios:",cot_def:"Quiero cotizar sus servicios.",proyecto:"📌 Proyecto u organización: ",fecha:"📅 Fecha: ",lugar:"📍 Lugar: ",asist:"👥 Asistentes aprox.: ",mas:"💬 Más detalles: ",
+  an_q:"🧪 ¿Quieres analizar una sustancia?",an_sel:"Quiero analizar: ",an_opts:"polvo / pepa / papel / flores (deja la que aplique)",
+  an_note:"(El servicio de análisis es totalmente gratuito, todos los viernes en nuestra Dulcería 🍬. Si quieres darnos un aporte voluntario, te lo recibimos con todo el cocoro, oís 💖)",
+  gracias:"¡Gracias! 💜",subject:"💜 Quiero cotizar con Reactivxs",lower:true}
+},
+en:{
+ title:"Reactivxs | Harm reduction services",
+ nav1:"Services",nav2:"Principles",nav3:"Allies",cta:"Quote",tagmid:"HARM REDUCTION",h1:"Care is revolution",
+ intro:"We are an organization from Cali, Colombia, that builds <b>care strategies around the use of psychoactive substances</b>, with a technical and community approach. We work in nightlife, on the street, in universities, institutions and community spaces.",
+ c1:"years on the ground",c2:"interventions",c3:"people on the team",
+ profs:["Doctors","Psychologists","Communicators","Chemists and pharmacists"],
+ frase:"Taking care of yourself isn't a privilege, it's a right we demand together. Dignity and deep roots in our territory, so we can all have a better time.",
+ cap1:"The team",cap2:"Drug checking",cap3:"Cannabis protocol",cap4:"Training and education",cap5:"Rooted in our territory",
+ h_serv:"What we do",hint_serv:"Tap a service to see the details. Add the ones you're interested in and build your bundle.",
+ dt:["What we do","What you get","Who it's for"],sumar:"Add to bundle",
+ h_trab:"How we work",hint_trab:"Principles behind every support process, training and intervention.",
+ h_ali:"Our allies",groups:["RReD Cali","Festivals and events","Academia and institutions","Allies and networks"],
+ h_cot:"Work with us",pasos:"In 3 steps",p1:"Tell us what event, space or educational process you have in mind.",p2:"We put together a tailored proposal and quote.",p3:"We meet in the territory and take care together.",
+ minimos:"Our baseline",m1:"We are a self-managed project: every quote covers, at a minimum, the team's travel and logistics.",m2:"Drug checking and care zones are for adults only.",m3:"Confidentiality and treatment free of discrimination.",m4:"We promote care strategies, not substance use.",m5:"We don't replace medical services: we recommend having first aid at the event.",
+ cot_h:"Request a quote",an_h:"Want to test a substance?",an_badge:"Testing is completely free",an_dia:"Every Friday at our Dulcería 🍬",
+ an_p:"Pick what you're bringing and we'll add it to your message. If you'd like to make a voluntary contribution, we'll take it with lots of love 💖",
+ chips:["Powder","Pill","Blotter","Flower"],chipsLabel:"What you want to test",
+ btn_cel:"Email from your phone",btn_pc:"Email from your computer",lbl_mail:"Email:",copy:"Copy",copied:"Copied",
+ punto:"Weekly spot: Calle 4c #35-15, Green House, Cali. We're there every Friday.",lugar1:"Harm reduction",lugar2:"Cali, Colombia",
+ legal:"© {y} Reactivxs, harm reduction. All rights reserved.",bar_mail:"Email",
+ res_empty:"Add services to build your bundle.",res_combo:"Your bundle: ",svc1:"service",svcN:"services",an_gratis:"free testing",
+ res2_def:"The message is already written. Just fill in your details and send.",res2_sel:"Your message already includes: {x}. Just fill in your details and send.",
+ m:{hola:"Hi Reactivxs 💜",cot_sel:"I'd like a quote for these services:",cot_def:"I'd like a quote for your services.",proyecto:"📌 Project or organization: ",fecha:"📅 Date: ",lugar:"📍 Place: ",asist:"👥 Approx. attendees: ",mas:"💬 More details: ",
+  an_q:"🧪 Want to test a substance?",an_sel:"I want to test: ",an_opts:"powder / pill / blotter / flower (keep the one that applies)",
+  an_note:"(Testing is completely free, every Friday at our Dulcería 🍬. If you'd like to make a voluntary contribution, we'll take it with lots of love 💖)",
+  gracias:"Thank you! 💜",subject:"💜 Quote request for Reactivxs",lower:true},
+ S:[["Community cannabis analysis protocol","Our own five-step protocol: organoleptic review, moisture meter, UV light, microscope and colorimetry, with advice tailored to each person.","Know what's in the cannabis you use, with a one-of-a-kind method, and decide with information, without judgment.","People who use cannabis, events, clubs and cannabis collectives"],
+ ["Info stand and drug checking","A stand with information on psychoactive substances and testing with colorimetric reagents and strips (fentanyl, benzodiazepines, xylazine).","Care, prevent experiences from getting worse through education, and recognize the rights of people who use drugs.","Event producers, festivals, clubs and institutions"],
+ ["Care and recovery space","A calm space with a specialized team, including health professionals, to support challenging experiences with alcohol or other substances.","Respond in time to crises linked to substance use before they escalate into a more serious emergency.","Events, party spaces and festivals"],
+ ["Preventive breathalyzer station","Breath alcohol testing to raise awareness about drinking, plus staff training on gender-based violence and harm reduction protocols for alcohol.","A party that takes care of itself, emergency protocols and more responsibility around alcohol.","Events, clubs, party spaces and public space"],
+ ["Care points in public space","Care points in streets, neighborhoods, parks and party spaces, with information, drug checking and support.","Risk reduction where people already are, without them having to go looking for it.","Institutions and community organizations"],
+ ["Talks, workshops and panels","On substance use, consent, gender-based violence, parents who use substances and drug policy.","Communities with tools to talk about substances and decide with information.","Collectives, community events, organizations and universities"],
+ ["Team training","Training for event staff, public officials and health workers in harm reduction, crisis management and care protocols.","Teams that care: support without punishment, searches without abuse and spaces with minimum care conditions.","Events, institutions and health workers"],
+ ["Consulting and technical assistance","Drug policy, substance use in public space, protocols and care pathways.","Programs and spaces with a rights-based, comprehensive public health approach and clear pathways.","Public and private institutions, and academia"],
+ ["Psychological support","Psychological guidance from harm reduction and self-care, without judgment and without requiring abstinence.","A space to be heard, to think about your use, take care of yourself and decide.","People who use drugs and communities"],
+ ["Stigma-free communication","Communication strategies with an educational, creative and graphic approach to people's relationships with substances and collective care.","Accessible, jargon-free communication about care, drug policy and community.","Collectives, cultural scenes and communities"]],
+ P:[["Non-criminalization","We put care first, because we know that persecuting people who use psychoactive substances reinforces violence."],
+ ["Respect for autonomy","Every body is different and every person decides about their own. We provide information and tools."],
+ ["Evidence- and community-based information","We bring information down to earth, without jargon, so there are no barriers to access."],
+ ["Listening-based support","Every experience deserves to be understood without judgment."],
+ ["Community care and participation","We care with communities, not over them."],
+ ["Rights and public health perspective","We prioritize wellbeing, not punishment or coercion."],
+ ["Gender-based violence lens","We identify and prevent gender-based violence and share support pathways in the spaces where we work."],
+ ["Intersectional approach","Risks and stigma don't hit everyone the same way. We consider age, class, gender, territory, cultural identity, sexual orientation and life history to adapt our strategies."]]
+},
+pt:{
+ title:"Reactivxs | Serviços de redução de riscos e danos",
+ nav1:"Serviços",nav2:"Princípios",nav3:"Aliades",cta:"Orçar",tagmid:"REDUÇÃO DE RISCOS E DANOS",h1:"O cuidado é revolução",
+ intro:"Somos uma organização de Cali, na Colômbia, que constrói <b>estratégias de cuidado em torno do uso de substâncias psicoativas</b>, com um enfoque técnico e comunitário. Atuamos na noite, na rua, em universidades, instituições e espaços comunitários.",
+ c1:"anos no território",c2:"intervenções",c3:"pessoas na equipe",
+ profs:["Médicxs","Psicólogxs","Comunicadorxs","Químicxs e farmacêuticxs"],
+ frase:"Se cuidar não é privilégio, é um direito que exigimos juntes. Dignidade e raízes no território, para todo mundo curtir melhor.",
+ cap1:"A equipe",cap2:"Análise de substâncias",cap3:"Protocolo de cannabis",cap4:"Formação e pedagogia",cap5:"Raízes no território",
+ h_serv:"O que fazemos",hint_serv:"Toque num serviço para ver os detalhes. Some os que te interessam e monte seu combo.",
+ dt:["O que fazemos","O que você ganha","Para quem"],sumar:"Somar ao combo",
+ h_trab:"Como trabalhamos",hint_trab:"Princípios que orientam cada acompanhamento, formação e intervenção.",
+ h_ali:"Mapa de aliades",groups:["RReD Cali","Festivais e eventos","Academia e instituições","Aliades e redes"],
+ h_cot:"Como nos contratar",pasos:"Em 3 passos",p1:"Conte qual evento, espaço ou processo pedagógico você tem em mente.",p2:"Montamos uma proposta e um orçamento sob medida.",p3:"Nos encontramos no território e cuidamos juntes.",
+ minimos:"Nossos mínimos",m1:"Somos um projeto autogestionado: todo orçamento cobre, no mínimo, as diárias e a logística da equipe.",m2:"Análise de substâncias e zonas de cuidado só para pessoas maiores de idade.",m3:"Confidencialidade e tratamento sem discriminação.",m4:"Promovemos estratégias de cuidado, não o uso de substâncias.",m5:"Não substituímos serviços médicos: recomendamos ter primeiros socorros no evento.",
+ cot_h:"Peça um orçamento",an_h:"Quer analisar uma substância?",an_badge:"A análise é totalmente gratuita",an_dia:"Todas as sextas na nossa Dulcería 🍬",
+ an_p:"Marque o que você vai trazer e a gente acrescenta na sua mensagem. Se quiser nos dar uma contribuição voluntária, a gente recebe de coração 💖",
+ chips:["Pó","Comprimido","Selo","Flores"],chipsLabel:"O que você quer analisar",
+ btn_cel:"E-mail pelo celular",btn_pc:"E-mail pelo computador",lbl_mail:"E-mail:",copy:"Copiar",copied:"Copiado",
+ punto:"Ponto fixo: Calle 4c #35-15, Green House, Cali. Estamos lá toda sexta.",lugar1:"Redução de riscos e danos",lugar2:"Cali, Colômbia",
+ legal:"© {y} Reactivxs, redução de riscos e danos. Todos os direitos reservados.",bar_mail:"E-mail",
+ res_empty:"Some serviços para montar seu combo.",res_combo:"Seu combo: ",svc1:"serviço",svcN:"serviços",an_gratis:"análise grátis",
+ res2_def:"A mensagem já vai escrita. É só completar seus dados e enviar.",res2_sel:"Sua mensagem já inclui: {x}. É só completar seus dados e enviar.",
+ m:{hola:"Oi, Reactivxs 💜",cot_sel:"Quero um orçamento destes serviços:",cot_def:"Quero um orçamento dos seus serviços.",proyecto:"📌 Projeto ou organização: ",fecha:"📅 Data: ",lugar:"📍 Local: ",asist:"👥 Público aprox.: ",mas:"💬 Mais detalhes: ",
+  an_q:"🧪 Quer analisar uma substância?",an_sel:"Quero analisar: ",an_opts:"pó / comprimido / selo / flores (deixe o que se aplica)",
+  an_note:"(A análise é totalmente gratuita, todas as sextas na nossa Dulcería 🍬. Se quiser nos dar uma contribuição voluntária, a gente recebe de coração 💖)",
+  gracias:"Valeu! 💜",subject:"💜 Pedido de orçamento para a Reactivxs",lower:true},
+ S:[["Protocolo comunitário de análise de cannabis","Protocolo próprio em cinco etapas: organoléptico, medidor de umidade, luz UV, microscópio e colorimetria, com orientação sob medida para cada pessoa.","Saber o que há na cannabis que você usa, com uma metodologia única, e decidir com informação, sem julgamentos.","Pessoas usuárias, eventos, clubes e coletivos canábicos"],
+ ["Stand informativo e análise de substâncias","Stand com informação sobre substâncias psicoativas e análise com reagentes colorimétricos e tiras (fentanil, benzodiazepínicos, xilazina).","Cuidar, evitar que as experiências se agravem por meio da pedagogia e reconhecer os direitos das pessoas que usam drogas.","Produtorxs de eventos, festivais, clubes e instituições"],
+ ["Zona de recuperação","Um lugar tranquilo com equipe especializada, incluindo profissionais de saúde, para acompanhar experiências desafiadoras com álcool ou outras substâncias.","Atender a tempo as crises ligadas ao uso de substâncias, antes que virem uma emergência mais grave.","Eventos, espaços de festa e festivais"],
+ ["Dispositivo de bafômetro preventivo","Testes de bafômetro para sensibilizar sobre o consumo de álcool e formação da equipe sobre violência de gênero e protocolos de redução de danos com essa substância.","Uma festa que se cuida, protocolos de ação em emergências e mais responsabilidade com o álcool.","Eventos, clubes, espaços de festa e espaço público"],
+ ["Pontos de cuidado no espaço público","Pontos de cuidado em ruas, bairros, parques e espaços de festa, com informação, análise e acompanhamento.","Redução de riscos onde as pessoas já estão, sem que precisem ir atrás dela.","Instituições e organizações comunitárias"],
+ ["Palestras, oficinas e rodas de conversa","Sobre uso de substâncias, consentimento, violência de gênero, mães e pais que usam substâncias e políticas de drogas.","Comunidades com ferramentas para falar de substâncias e decidir com informação.","Coletivos, eventos comunitários, organizações e universidades"],
+ ["Formação de equipes","Capacitação para equipes de eventos, servidorxs públicxs e profissionais de saúde em redução de riscos e danos, manejo de crises e protocolos de cuidado.","Equipes que cuidam: acompanhar sem punir, revistas sem violar direitos e espaços com condições mínimas de cuidado.","Eventos, instituições e profissionais de saúde"],
+ ["Consultoria e assistência técnica","Políticas de drogas, uso de substâncias no espaço público, protocolos e fluxos de atendimento.","Programas e espaços com enfoque de direitos e saúde pública integral, com fluxos claros.","Instituições públicas e privadas, e academia"],
+ ["Acompanhamento psicológico","Orientação psicológica a partir da redução de riscos e danos e do autocuidado, sem julgamento e sem exigir abstinência.","Um espaço de escuta para pensar o uso, se cuidar e decidir.","Pessoas usuárias e comunidades"],
+ ["Comunicação sem estigma","Estratégias de comunicação com enfoque pedagógico, criativo e gráfico sobre as relações das pessoas com as substâncias e o cuidado coletivo.","Comunicação acessível e sem tecnicismos sobre cuidado, políticas de drogas e comunidade.","Coletivos, cenas culturais e comunidades"]],
+ P:[["Não criminalização","Colocamos o cuidado em primeiro lugar, porque sabemos que perseguir quem usa substâncias psicoativas reforça a violência."],
+ ["Respeito à autonomia","Cada corpo é diferente e cada pessoa decide sobre o seu. Nós oferecemos informação e ferramentas."],
+ ["Informação baseada em evidências e na comunidade","Traduzimos a informação, sem tecnicismos, para que não haja barreiras de acesso."],
+ ["Acompanhamento baseado na escuta","Cada experiência merece ser compreendida sem julgamento."],
+ ["Cuidado comunitário e participação","Cuidamos com as comunidades, não sobre elas."],
+ ["Perspectiva de direitos e saúde pública","Priorizamos o bem-estar, não a punição nem a coerção."],
+ ["Foco em violência de gênero","Identificamos, prevenimos e compartilhamos fluxos de atendimento para casos de violência de gênero nos espaços onde atuamos."],
+ ["Enfoque interseccional","Os riscos e o estigma não atingem todo mundo igual. Levamos em conta idade, classe, gênero, território, identidade cultural, orientação sexual e trajetória de vida para adaptar nossas estratégias."]]
+},
+de:{
+ title:"Reactivxs | Schadensminderung",
+ nav1:"Leistungen",nav2:"Werte",nav3:"Netzwerk",cta:"Anfrage",tagmid:"SCHADENSMINDERUNG",h1:"Care ist Revolution",
+ intro:"Wir sind eine Organisation aus Cali, Kolumbien, die <b>Care-Strategien rund um den Konsum psychoaktiver Substanzen</b> entwickelt, mit technischem und gemeinschaftlichem Ansatz. Wir arbeiten im Nachtleben, auf der Straße, an Universitäten, in Institutionen und Community-Räumen.",
+ c1:"Jahre vor Ort",c2:"Einsätze",c3:"Menschen im Team",
+ profs:["Ärzt*innen","Psycholog*innen","Kommunikator*innen","Chemiker*innen und Pharmazeut*innen"],
+ frase:"Auf sich zu achten ist kein Privileg, sondern ein Recht, das wir gemeinsam einfordern. Mit Würde und verwurzelt vor Ort, damit alle besser feiern können.",
+ cap1:"Das Team",cap2:"Drug Checking",cap3:"Cannabis-Protokoll",cap4:"Bildung und Schulung",cap5:"Verwurzelt vor Ort",
+ h_serv:"Was wir tun",hint_serv:"Tippe auf eine Leistung, um die Details zu sehen. Füge hinzu, was dich interessiert, und stell dein Paket zusammen.",
+ dt:["Was wir tun","Was du bekommst","Für wen"],sumar:"Zum Paket",
+ h_trab:"Wie wir arbeiten",hint_trab:"Prinzipien, die jede Begleitung, Schulung und Intervention leiten.",
+ h_ali:"Unser Netzwerk",groups:["RReD Cali","Festivals und Events","Wissenschaft und Institutionen","Netzwerke"],
+ h_cot:"So arbeiten wir zusammen",pasos:"In 3 Schritten",p1:"Erzähl uns, welches Event, welchen Ort oder welchen Bildungsprozess du planst.",p2:"Wir erstellen ein passendes Angebot.",p3:"Wir treffen uns vor Ort und kümmern uns gemeinsam.",
+ minimos:"Unsere Grundbedingungen",m1:"Wir sind ein selbstverwaltetes Projekt: Jedes Angebot deckt mindestens die Reise- und Logistikkosten des Teams.",m2:"Drug Checking und Ruhebereiche nur für Volljährige.",m3:"Vertraulichkeit und diskriminierungsfreier Umgang.",m4:"Wir fördern Care-Strategien, nicht den Konsum.",m5:"Wir ersetzen keine medizinische Versorgung: Wir empfehlen Erste Hilfe vor Ort.",
+ cot_h:"Frag uns an",an_h:"Willst du eine Substanz testen lassen?",an_badge:"Die Analyse ist komplett kostenlos",an_dia:"Jeden Freitag in unserer Dulcería 🍬",
+ an_p:"Wähl aus, was du mitbringst, und wir fügen es deiner Nachricht hinzu. Wenn du uns mit einem freiwilligen Beitrag unterstützen willst, nehmen wir das von Herzen an 💖",
+ chips:["Pulver","Pille","Pappe","Blüten"],chipsLabel:"Was du testen lassen willst",
+ btn_cel:"E-Mail vom Handy",btn_pc:"E-Mail vom Computer",lbl_mail:"E-Mail:",copy:"Kopieren",copied:"Kopiert",
+ punto:"Fester Standort: Calle 4c #35-15, Green House, Cali. Jeden Freitag.",lugar1:"Schadensminderung",lugar2:"Cali, Kolumbien",
+ legal:"© {y} Reactivxs, Schadensminderung. Alle Rechte vorbehalten.",bar_mail:"E-Mail",
+ res_empty:"Füge Leistungen hinzu, um dein Paket zu bauen.",res_combo:"Dein Paket: ",svc1:"Leistung",svcN:"Leistungen",an_gratis:"kostenlose Analyse",
+ res2_def:"Die Nachricht ist schon geschrieben. Ergänze nur deine Angaben und schick sie ab.",res2_sel:"Deine Nachricht enthält schon: {x}. Ergänze nur deine Angaben und schick sie ab.",
+ m:{hola:"Hallo Reactivxs 💜",cot_sel:"Ich hätte gern ein Angebot für diese Leistungen:",cot_def:"Ich hätte gern ein Angebot für eure Leistungen.",proyecto:"📌 Projekt oder Organisation: ",fecha:"📅 Datum: ",lugar:"📍 Ort: ",asist:"👥 Ungefähre Teilnehmerzahl: ",mas:"💬 Weitere Details: ",
+  an_q:"🧪 Willst du eine Substanz testen lassen?",an_sel:"Ich möchte testen lassen: ",an_opts:"Pulver / Pille / Pappe / Blüten (lass stehen, was passt)",
+  an_note:"(Die Analyse ist komplett kostenlos, jeden Freitag in unserer Dulcería 🍬. Wenn du uns mit einem freiwilligen Beitrag unterstützen willst, nehmen wir das von Herzen an 💖)",
+  gracias:"Danke! 💜",subject:"💜 Anfrage an Reactivxs",lower:false},
+ S:[["Gemeinschaftliches Cannabis-Analyseprotokoll","Eigenes Protokoll in fünf Schritten: Sinnesprüfung, Feuchtigkeitsmesser, UV-Licht, Mikroskop und Farbtest, mit Beratung, die auf jede Person zugeschnitten ist.","Wissen, was in deinem Cannabis steckt, mit einer einzigartigen Methode, und informiert entscheiden, ohne Urteil.","Konsumierende, Events, Clubs und Cannabis-Kollektive"],
+ ["Infostand und Drug Checking","Stand mit Informationen zu psychoaktiven Substanzen und Analyse mit Farbreagenzien und Teststreifen (Fentanyl, Benzodiazepine, Xylazin).","Aufeinander achten, durch Aufklärung verhindern, dass Erfahrungen eskalieren, und die Rechte von Menschen anerkennen, die Drogen nehmen.","Veranstalter*innen, Festivals, Clubs und Institutionen"],
+ ["Ruhe- und Care-Raum","Ein ruhiger Ort mit einem Fachteam, darunter Gesundheitsfachkräfte, das herausfordernde Erfahrungen mit Alkohol oder anderen Substanzen begleitet.","Krisen durch Substanzkonsum rechtzeitig auffangen, bevor sie zu einem ernsteren Notfall werden.","Events, Partyräume und Festivals"],
+ ["Präventive Atemalkoholtests","Atemalkoholtests zur Sensibilisierung für Alkoholkonsum und Schulung des Personals zu geschlechtsspezifischer Gewalt und Schadensminderung bei Alkohol.","Eine Party, bei der alle aufeinander achten, Notfallprotokolle und ein bewussterer Umgang mit Alkohol.","Events, Clubs, Partyräume und öffentlicher Raum"],
+ ["Care-Punkte im öffentlichen Raum","Care-Punkte auf Straßen, in Vierteln, Parks und Partyräumen, mit Information, Analyse und Begleitung.","Risikominderung dort, wo die Menschen schon sind, ohne dass sie danach suchen müssen.","Institutionen und Community-Organisationen"],
+ ["Vorträge, Workshops und Gesprächsrunden","Zu Substanzkonsum, Konsens, geschlechtsspezifischer Gewalt, Eltern, die Substanzen nehmen, und Drogenpolitik.","Communities mit Werkzeugen, um über Substanzen zu sprechen und informiert zu entscheiden.","Kollektive, Community-Events, Organisationen und Universitäten"],
+ ["Teamschulungen","Schulungen für Eventpersonal, Behördenmitarbeitende und Gesundheitspersonal zu Schadensminderung, Krisenmanagement und Care-Protokollen.","Teams, die sich kümmern: begleiten statt bestrafen, Kontrollen ohne Übergriffe und Räume mit Mindeststandards für Care.","Events, Institutionen und Gesundheitspersonal"],
+ ["Beratung und technische Unterstützung","Drogenpolitik, Substanzkonsum im öffentlichen Raum, Protokolle und Versorgungswege.","Programme und Räume mit menschenrechtsbasiertem, ganzheitlichem Public-Health-Ansatz und klaren Wegen.","Öffentliche und private Institutionen sowie Wissenschaft"],
+ ["Psychologische Begleitung","Psychologische Beratung aus Sicht von Schadensminderung und Selbstfürsorge, ohne Urteil und ohne Abstinenz zu verlangen.","Ein Raum, in dem dir zugehört wird, um über deinen Konsum nachzudenken, auf dich zu achten und zu entscheiden.","Konsumierende und Communities"],
+ ["Kommunikation ohne Stigma","Kommunikationsstrategien mit pädagogischem, kreativem und grafischem Ansatz zur Beziehung von Menschen zu Substanzen und zu kollektiver Care.","Zugängliche Kommunikation ohne Fachjargon über Care, Drogenpolitik und Community.","Kollektive, Kulturszenen und Communities"]],
+ P:[["Entkriminalisierung","Care steht für uns an erster Stelle, denn wir wissen: Die Verfolgung von Menschen, die psychoaktive Substanzen nehmen, verstärkt Gewalt."],
+ ["Respekt vor Selbstbestimmung","Jeder Körper ist anders und jede Person entscheidet über ihren eigenen. Wir geben Informationen und Werkzeuge."],
+ ["Evidenz- und communitybasierte Information","Wir übersetzen Informationen ohne Fachjargon, damit es keine Zugangshürden gibt."],
+ ["Begleitung, die zuhört","Jede Erfahrung verdient es, ohne Urteil verstanden zu werden."],
+ ["Gemeinschaftliche Care und Beteiligung","Wir sorgen gemeinsam mit den Communities, nicht über ihre Köpfe hinweg."],
+ ["Menschenrechte und Public Health","Wir stellen das Wohlbefinden in den Mittelpunkt, nicht Strafe oder Zwang."],
+ ["Fokus auf geschlechtsspezifische Gewalt","Wir erkennen und verhindern geschlechtsspezifische Gewalt und teilen Hilfswege in den Räumen, in denen wir arbeiten."],
+ ["Intersektionaler Ansatz","Risiken und Stigma treffen nicht alle gleich. Wir berücksichtigen Alter, Klasse, Geschlecht, Territorium, kulturelle Identität, sexuelle Orientierung und Lebensweg, um unsere Strategien anzupassen."]]
+},
+fr:{
+ title:"Reactivxs | Services de réduction des risques",
+ nav1:"Services",nav2:"Principes",nav3:"Allié·es",cta:"Devis",tagmid:"RÉDUCTION DES RISQUES",h1:"Prendre soin, c'est révolutionnaire",
+ intro:"Nous sommes une organisation de Cali, en Colombie, qui construit des <b>stratégies de soin autour de l'usage de substances psychoactives</b>, avec une approche technique et communautaire. Nous travaillons dans la fête, dans la rue, dans les universités, les institutions et les espaces communautaires.",
+ c1:"ans sur le terrain",c2:"interventions",c3:"personnes dans l'équipe",
+ profs:["Médecins","Psychologues","Communicant·es","Chimistes et pharmacien·nes"],
+ frase:"Prendre soin de soi n'est pas un privilège, c'est un droit que nous revendiquons ensemble. Dignité et ancrage dans le territoire, pour que chacun·e en profite pleinement.",
+ cap1:"L'équipe",cap2:"Analyse de produits",cap3:"Protocole cannabis",cap4:"Formation et pédagogie",cap5:"Ancré·es dans le territoire",
+ h_serv:"Ce que nous faisons",hint_serv:"Touche un service pour voir le détail. Ajoute ceux qui t'intéressent et compose ton combo.",
+ dt:["Ce que nous faisons","Ce que tu y gagnes","Pour qui"],sumar:"Ajouter au combo",
+ h_trab:"Comment nous travaillons",hint_trab:"Les principes qui guident chaque accompagnement, formation et intervention.",
+ h_ali:"Carte des allié·es",groups:["RReD Cali","Festivals et événements","Université et institutions","Allié·es et réseaux"],
+ h_cot:"Travailler avec nous",pasos:"En 3 étapes",p1:"Raconte-nous l'événement, le lieu ou le projet pédagogique que tu as en tête.",p2:"Nous préparons une proposition et un devis sur mesure.",p3:"On se retrouve sur le terrain et on prend soin ensemble.",
+ minimos:"Nos conditions minimales",m1:"Nous sommes un projet autogéré : chaque devis couvre au minimum les frais de déplacement et la logistique de l'équipe.",m2:"Analyse de produits et espaces de soin réservés aux personnes majeures.",m3:"Confidentialité et accueil sans discrimination.",m4:"Nous promouvons des stratégies de soin, pas la consommation.",m5:"Nous ne remplaçons pas les services médicaux : nous recommandons d'avoir des premiers secours sur place.",
+ cot_h:"Demande-nous un devis",an_h:"Tu veux faire analyser une substance ?",an_badge:"L'analyse est entièrement gratuite",an_dia:"Tous les vendredis à notre Dulcería 🍬",
+ an_p:"Choisis ce que tu apportes et on l'ajoute à ton message. Si tu veux nous faire un don libre, on le reçoit de tout cœur 💖",
+ chips:["Poudre","Cachet","Buvard","Fleurs"],chipsLabel:"Ce que tu veux analyser",
+ btn_cel:"E-mail depuis ton téléphone",btn_pc:"E-mail depuis ton ordinateur",lbl_mail:"E-mail :",copy:"Copier",copied:"Copié",
+ punto:"Point fixe : Calle 4c #35-15, Green House, Cali. Tous les vendredis.",lugar1:"Réduction des risques",lugar2:"Cali, Colombie",
+ legal:"© {y} Reactivxs, réduction des risques. Tous droits réservés.",bar_mail:"E-mail",
+ res_empty:"Ajoute des services pour composer ton combo.",res_combo:"Ton combo : ",svc1:"service",svcN:"services",an_gratis:"analyse gratuite",
+ res2_def:"Le message est déjà écrit. Complète tes infos et envoie.",res2_sel:"Ton message inclut déjà : {x}. Complète tes infos et envoie.",
+ m:{hola:"Bonjour Reactivxs 💜",cot_sel:"J'aimerais un devis pour ces services :",cot_def:"J'aimerais un devis pour vos services.",proyecto:"📌 Projet ou organisation : ",fecha:"📅 Date : ",lugar:"📍 Lieu : ",asist:"👥 Nombre de personnes (environ) : ",mas:"💬 Plus de détails : ",
+  an_q:"🧪 Tu veux faire analyser une substance ?",an_sel:"Je veux analyser : ",an_opts:"poudre / cachet / buvard / fleurs (garde ce qui s'applique)",
+  an_note:"(L'analyse est entièrement gratuite, tous les vendredis à notre Dulcería 🍬. Si tu veux nous faire un don libre, on le reçoit de tout cœur 💖)",
+  gracias:"Merci ! 💜",subject:"💜 Demande de devis pour Reactivxs",lower:true},
+ S:[["Protocole communautaire d'analyse du cannabis","Protocole maison en cinq étapes : examen organoleptique, humidimètre, lumière UV, microscope et colorimétrie, avec un accompagnement adapté à chaque personne.","Savoir ce que contient le cannabis que tu consommes, grâce à une méthode unique, et décider en connaissance de cause, sans jugement.","Personnes usagères, événements, clubs et collectifs cannabiques"],
+ ["Stand d'information et analyse de produits","Stand d'information sur les substances psychoactives et analyse avec réactifs colorimétriques et bandelettes (fentanyl, benzodiazépines, xylazine).","Prendre soin, éviter que les expériences ne s'aggravent grâce à la pédagogie et reconnaître les droits des personnes qui consomment.","Organisateur·ices d'événements, festivals, clubs et institutions"],
+ ["Espace de repos et d'accompagnement","Un lieu calme avec une équipe spécialisée, dont des professionnel·les de santé, pour accompagner les expériences difficiles avec l'alcool ou d'autres substances.","Prendre en charge à temps les crises liées à la consommation, avant qu'elles ne deviennent une urgence plus grave.","Événements, lieux festifs et festivals"],
+ ["Stand d'éthylotests préventifs","Éthylotests pour sensibiliser à la consommation d'alcool et formation du personnel aux violences de genre et aux protocoles de réduction des risques liés à l'alcool.","Une fête qui prend soin d'elle, des protocoles d'action en cas d'urgence et plus de responsabilité face à l'alcool.","Événements, clubs, lieux festifs et espace public"],
+ ["Points de soin dans l'espace public","Points de soin dans les rues, les quartiers, les parcs et les lieux festifs, avec information, analyse et accompagnement.","La réduction des risques là où les gens sont déjà, sans qu'ils aient à aller la chercher.","Institutions et organisations communautaires"],
+ ["Conférences, ateliers et tables rondes","Sur la consommation de substances, le consentement, les violences de genre, les parents qui consomment et les politiques des drogues.","Des communautés outillées pour parler des substances et décider en connaissance de cause.","Collectifs, événements communautaires, organisations et universités"],
+ ["Formation des équipes","Formation du personnel d'événements, des agent·es publics et du personnel de santé à la réduction des risques, à la gestion de crise et aux protocoles de soin.","Des équipes qui prennent soin : accompagner sans punir, fouiller sans abus et des espaces avec des conditions minimales de soin.","Événements, institutions et personnel de santé"],
+ ["Conseil et assistance technique","Politiques des drogues, usage de substances dans l'espace public, protocoles et parcours de prise en charge.","Des programmes et des espaces fondés sur les droits et une santé publique globale, avec des parcours clairs.","Institutions publiques et privées, et monde académique"],
+ ["Accompagnement psychologique","Accompagnement psychologique fondé sur la réduction des risques et le soin de soi, sans jugement et sans exiger l'abstinence.","Un espace d'écoute pour réfléchir à sa consommation, prendre soin de soi et décider.","Personnes usagères et communautés"],
+ ["Communication sans stigmatisation","Stratégies de communication pédagogiques, créatives et graphiques sur les relations des personnes aux substances et le soin collectif.","Une communication accessible, sans jargon, sur le soin, les politiques des drogues et la communauté.","Collectifs, scènes culturelles et communautés"]],
+ P:[["Non-criminalisation","Nous plaçons le soin en premier, car nous savons que poursuivre les personnes qui consomment des substances psychoactives renforce la violence."],
+ ["Respect de l'autonomie","Chaque corps est différent et chaque personne décide pour le sien. Nous apportons information et outils."],
+ ["Information fondée sur les preuves et la communauté","Nous rendons l'information accessible, sans jargon, pour qu'il n'y ait pas d'obstacles."],
+ ["Accompagnement fondé sur l'écoute","Chaque expérience mérite d'être comprise sans jugement."],
+ ["Soin communautaire et participation","Nous prenons soin avec les communautés, pas à leur place."],
+ ["Droits et santé publique","Nous priorisons le bien-être, pas la punition ni la contrainte."],
+ ["Focus sur les violences de genre","Nous identifions et prévenons les violences de genre et partageons les ressources d'aide dans les espaces où nous intervenons."],
+ ["Approche intersectionnelle","Les risques et la stigmatisation ne touchent pas tout le monde de la même façon. Nous tenons compte de l'âge, de la classe, du genre, du territoire, de l'identité culturelle, de l'orientation sexuelle et du parcours de vie pour adapter nos stratégies."]]
+}
+};
 const S=[
  ["Protocolo comunitario de análisis de cannabis","Protocolo propio en cinco pasos: organoléptico, humedímetro, luz UV, microscopio y colorimetría, con asesoría a la medida de cada persona.","Saber qué hay en el cannabis que se consume con una metodología única y decidir con información, sin juicios.","Personas usuarias, eventos, clubes y colectivos cannábicos","c1"],
  ["Stand informativo y análisis de sustancias","Stand con información sobre sustancias psicoactivas y análisis con reactivos colorimétricos y tiras (fentanilo, benzodiacepinas, xilacina).","Cuidar, evitar experiencias que puedan ser más graves con pedagogía y reconocer los derechos de las personas usuarias.","Productorxs de eventos, festivales, clubes e instituciones","c2"],
@@ -329,43 +583,90 @@ const P=[
  ["Enfoque en VBG","Identificamos, prevenimos y compartimos rutas para casos de violencias basadas en género en los espacios donde intervenimos."],
  ["Enfoque diferencial","Los riesgos y el estigma no golpean a todxs igual. Tenemos en cuenta edad, clase, género, territorio, identidad cultural, orientación sexual y trayectoria de vida para adaptar nuestras estrategias."]
 ];
-const A={
- "RReD Cali":["ESE Ladera - Sec. de Salud de Cali","Tejiendo Territorios","3C","Corporación Viviendo","Corporación Sapiencia","Asc. Café Arboleda"],
- "Festivales y eventos":["EDC Medellín","La Pérgola Clandestina","Sucursal Fest","Páramo (Festival Cordillera, Baum, FEP)"],
- "Academia e instituciones":["Ministerio de Justicia","CESED - Uni Andes","Universidad Javeriana de Cali","Universidad del Valle","Secretaría de Cultura de Cali","Sistema de Responsabilidad Penal para Adolescentes"],
- "Aliadxs y redes":["Green House (punto fijo)","Barbies Testeadoras del Bajío (México)","Asociación para el Estudio de la Política de Drogas (México)","La Clave","Rizoma","Sonido Popular","Red de Servicios de Análisis de sustancias"]
-};
+const A=[
+ ["ESE Ladera - Sec. de Salud de Cali","Tejiendo Territorios","3C","Corporación Viviendo","Corporación Sapiencia","Asc. Café Arboleda"],
+ ["EDC Medellín","La Pérgola Clandestina","Sucursal Fest","Páramo (Festival Cordillera, Baum, FEP)","Averno","Focus","Efecto Placebo","Órbita Productions"],
+ ["Ministerio de Justicia","Secretaría de Salud de Cali","CESED - Uni Andes","Universidad Javeriana de Cali","Universidad del Valle","Secretaría de Cultura de Cali","Sistema de Responsabilidad Penal para Adolescentes"],
+ ["Green House (punto fijo)","Barbies Testeadoras del Bajío (México)","Asociación para el Estudio de la Política de Drogas (México)","La Clave","Rizoma","Sonido Popular","Red de Servicios de Análisis de sustancias","Espectra","Mercannábico","Revista Bífido","Ser Psiconauta"]
+];
 const $=id=>document.getElementById(id);
-$("servicios").innerHTML=S.map((s,i)=>`<article class="svc ${s[4]}"><details${i===1?" open":""}><summary>${s[0]}</summary><dl><div><dt>Qué hacemos</dt><dd>${s[1]}</dd></div><div><dt>Qué logras</dt><dd>${s[2]}</dd></div><div><dt>Para quién</dt><dd>${s[3]}</dd></div></dl></details><input type="checkbox" id="s${i}"><label for="s${i}">Sumar al combo</label></article>`).join("");
-$("principios").innerHTML=P.map((p,i)=>`<details${i===0?" open":""}><summary><span class="star"></span>${p[0]}</summary><p>${p[1]}</p></details>`).join("");
-const grupos=Object.keys(A);
-$("tabs").innerHTML=grupos.map((g,i)=>`<button type="button" id="t${i}" aria-pressed="${i===0}">${g}</button>`).join("");
-function ver(i){grupos.forEach((_,k)=>$("t"+k).setAttribute("aria-pressed",k===i));
- $("nodos").innerHTML=A[grupos[i]].map((n,k)=>`<span class="nodo" tabindex="0" style="animation-delay:${k*50}ms"><span class="star"></span>${n}</span>`).join("")}
-grupos.forEach((_,i)=>$("t"+i).addEventListener("click",()=>ver(i)));ver(0);
-const enc=t=>encodeURIComponent(t).replace(/%3A/g,":").replace(/%2C/g,",");
-function combo(){const sel=S.filter((_,i)=>$("s"+i).checked).map(s=>s[0]);
+let L="es",tabActual=0;
+const tr=k=>(T[L]&&T[L][k]!==undefined)?T[L][k]:T.es[k];
+const ES={};document.querySelectorAll("[data-i18n]").forEach(e=>ES[e.dataset.i18n]=e.innerHTML);
+const SEP='<span class="sep" aria-hidden="true"></span>';
+
+function pintarServicios(){
+ const marcados=S.map((_,i)=>$("s"+i)?$("s"+i).checked:false);
+ const abiertos=S.map((_,i)=>{const d=document.querySelector(`#servicios article:nth-child(${i+1}) details`);return d?d.open:i===1});
+ const dt=tr("dt"),lista=(T[L].S)||S;
+ $("servicios").innerHTML=S.map((s,i)=>{const x=lista[i];return `<article class="svc ${s[4]}"><details${abiertos[i]?" open":""}><summary>${x[0]}</summary><dl><div><dt>${dt[0]}</dt><dd>${x[1]}</dd></div><div><dt>${dt[1]}</dt><dd>${x[2]}</dd></div><div><dt>${dt[2]}</dt><dd>${x[3]}</dd></div></dl></details><input type="checkbox" id="s${i}"${marcados[i]?" checked":""}><label for="s${i}">${tr("sumar")}</label></article>`}).join("");
+}
+function pintarPrincipios(){
+ const abiertos=P.map((_,i)=>{const d=document.querySelector(`#principios details:nth-child(${i+1})`);return d?d.open:i===0});
+ const lista=(T[L].P)||P;
+ $("principios").innerHTML=lista.map((p,i)=>`<details${abiertos[i]?" open":""}><summary><span class="star"></span>${p[0]}</summary><p>${p[1]}</p></details>`).join("");
+}
+function ver(i){tabActual=i;A.forEach((_,k)=>$("t"+k).setAttribute("aria-pressed",k===i));
+ $("nodos").innerHTML=A[i].map((n,k)=>`<span class="nodo" tabindex="0" style="animation-delay:${k*50}ms"><span class="star"></span>${n}</span>`).join("")}
+function pintarAliados(){
+ $("tabs").innerHTML=tr("groups").map((g,i)=>`<button type="button" id="t${i}" aria-pressed="${i===tabActual}">${g}</button>`).join("");
+ A.forEach((_,i)=>$("t"+i).addEventListener("click",()=>ver(i)));ver(tabActual);
+}
+function pintarChips(){
+ const prev=[0,1,2,3].map(i=>$("k"+i)?$("k"+i).getAttribute("aria-pressed")==="true":false);
+ $("chips").setAttribute("aria-label",tr("chipsLabel"));
+ $("chips").innerHTML=tr("chips").map((t,i)=>`<button type="button" id="k${i}" aria-pressed="${prev[i]}">${t}</button>`).join("");
+ [0,1,2,3].forEach(i=>$("k"+i).addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");combo()}));
+}
+function combo(){
+ const lista=(T[L].S)||S;
+ const sel=S.map((_,i)=>i).filter(i=>$("s"+i).checked).map(i=>lista[i][0]);
+ const m=tr("m");
+ const tipos=tr("chips").filter((_,i)=>$("k"+i).getAttribute("aria-pressed")==="true").map(t=>m.lower?t.toLowerCase():t);
  const n=sel.length;
- $("resumen").textContent=n?`${n} ${n===1?"servicio":"servicios"} en tu combo`:"Suma servicios para armar tu combo.";
- $("resumen2").textContent=n?"Tu mensaje ya incluye: "+sel.join(", ")+". Solo completas tus datos y envías.":"El mensaje ya va escrito. Solo completas tus datos y envías.";
- const wa="Hola Reactivxs, quiero cotizar"+(n?" estos servicios:\n"+sel.map(s=>"- "+s).join("\n"):" sus servicios.")+"\n\nProyecto u organización: \nFecha: \nLugar: \nAsistentes aprox.: ";
- const w="https://wa.me/573235231396?text="+encodeURIComponent(wa);
+ const partes=[];if(n)partes.push(`${n} ${n===1?tr("svc1"):tr("svcN")}`);if(tipos.length)partes.push(tr("an_gratis"));
+ $("resumen").textContent=partes.length?tr("res_combo")+partes.join(" + "):tr("res_empty");
+ $("resumen2").textContent=n?tr("res2_sel").replace("{x}",sel.join(", ")):tr("res2_def");
+ const lineas=[m.hola,"",n?m.cot_sel:m.cot_def,...sel.map(x=>"• "+x),"",m.proyecto,m.fecha,m.lugar,m.asist,m.mas,"",m.an_q,tipos.length?m.an_sel+tipos.join(", "):m.an_sel+m.an_opts,m.an_note,"",m.gracias];
+ const w="https://wa.me/573235231396?text="+encodeURIComponent(lineas.join("\n"));
  $("cta").href=w;$("wa2").href=w;
- const su="❤️‍🔥 Quiero cotizar con Reactivxs | Proyecto u organización: ";
- const L=["Hola Reactivxs ❤️‍🔥","","Quiero cotizar con ustedes. Les cuento:","","🏷️ Proyecto u organización:","📅 Fecha del evento o proceso:","📍 Lugar (ciudad y espacio):","👥 Número aproximado de asistentes:","🧰 Servicios que me interesan:"+(n?" "+sel.join(", "):""),"💬 Cuéntennos más (qué buscan, qué contexto):","","¡Gracias! Quedamos atentxs 💜"];
- const mailto="mailto:luladaderrd@gmail.com?subject="+enc(su)+"&body="+L.map(enc).join("%0D%0A");
- const gmail="https://mail.google.com/mail/?view=cm&fs=1&to=luladaderrd@gmail.com&su="+enc(su)+"&body="+L.map(enc).join("%0A");
+ const mailto="mailto:luladaderrd@gmail.com?subject="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(lineas.join("\r\n"));
+ const gmail="https://mail.google.com/mail/?view=cm&fs=1&to=luladaderrd@gmail.com&su="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(lineas.join("\n"));
  $("mailCel").href=mailto;$("mailPc").href=gmail;
  const cel=matchMedia("(pointer:coarse)").matches;const a=$("mailAuto");
- a.href=cel?mailto:gmail;if(cel){a.removeAttribute("target")}else{a.target="_blank";a.rel="noopener"}}
-$("servicios").addEventListener("change",combo);combo();
+ a.href=cel?mailto:gmail;if(cel){a.removeAttribute("target")}else{a.target="_blank";a.rel="noopener"}
+}
+function idioma(l){
+ if(!T[l])l="es";L=l;
+ document.documentElement.lang=l;document.title=tr("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;e.innerHTML=(l==="es"||T[l][k]===undefined)?ES[k]:T[l][k]});
+ $("profs").innerHTML=tr("profs").join(" "+SEP+" ");
+ $("legal").textContent=tr("legal").replace("{y}",new Date().getFullYear());
+ pintarServicios();pintarPrincipios();pintarAliados();pintarChips();combo();
+ $("langBtn").querySelector("use").setAttribute("href","#f-"+l);$("langBtn").querySelector(".lc").textContent=l.toUpperCase();
+ document.querySelectorAll("#langMenu button").forEach(b=>b.setAttribute("aria-current",b.dataset.l===l));
+ try{localStorage.setItem("rx-lang",l)}catch(e){}
+}
+$("langMenu").innerHTML=LANGS.map(([c,n])=>`<li><button type="button" data-l="${c}" lang="${c}"><svg class="flag" aria-hidden="true"><use href="#f-${c}"/></svg>${n}</button></li>`).join("");
+(function(){
+ const btn=$("langBtn"),menu=$("langMenu");
+ const cerrar=()=>{menu.hidden=true;btn.setAttribute("aria-expanded","false")};
+ btn.addEventListener("click",e=>{e.stopPropagation();const abrir=menu.hidden;menu.hidden=!abrir;btn.setAttribute("aria-expanded",String(abrir));if(abrir)menu.querySelector('[aria-current="true"]').focus()});
+ menu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;idioma(b.dataset.l);cerrar();btn.focus()});
+ document.addEventListener("click",e=>{if(!e.target.closest(".lang"))cerrar()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){cerrar();btn.focus()}});
+})();
+$("servicios").addEventListener("change",combo);
+let inicial="es";try{inicial=localStorage.getItem("rx-lang")||""}catch(e){inicial=""}
+if(!inicial){const nav=(navigator.language||"es").slice(0,2).toLowerCase();inicial=T[nav]?nav:"es"}
+idioma(inicial);
 $("copy").addEventListener("click",()=>{const b=$("copy");
- navigator.clipboard.writeText($("mail").textContent).then(()=>{b.textContent="Copiado"},()=>{const r=document.createRange();r.selectNodeContents($("mail"));const s=getSelection();s.removeAllRanges();s.addRange(r)})});
+ navigator.clipboard.writeText($("mail").textContent).then(()=>{b.textContent=tr("copied")},()=>{const r=document.createRange();r.selectNodeContents($("mail"));const s=getSelection();s.removeAllRanges();s.addRange(r)})});
 
 /* ===== v2: movimiento sobrio ===== */
 (function(){
  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
- $("anio").textContent=new Date().getFullYear();
+ 
  const els=[...document.querySelectorAll(".foto,.hero .txt>*,.band .in>h2,.band .in>p.hint,.svc,.caja,.cotiza,.contacto,.nodos,.tabs,#principios details,.foot .in>*")];
  els.forEach(e=>e.classList.add("rv"));
  const count=b=>{const n=+b.dataset.n,pre=b.dataset.pre||"";if(reduce){b.textContent=pre+n;return}
@@ -390,8 +691,16 @@ $("copy").addEventListener("click",()=>{const b=$("copy");
   brand.addEventListener("click",e=>{if(!top.classList.contains("open")){e.preventDefault();abrir()}else{top.classList.remove("open")}});
   document.addEventListener("click",e=>{if(!top.contains(e.target))top.classList.remove("open")},{passive:true});
  }
- const an=[...document.querySelectorAll("[data-anim],.lugar .star")];
+ const an=[...document.querySelectorAll("[data-anim],.lugar .star,.tag .sep,.analisis .star")];
  if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>es.forEach(x=>{x.target.style.animationPlayState=x.isIntersecting?"running":"paused"}));an.forEach(e=>o.observe(e))}
+})();
+(function(){
+ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,touch=matchMedia("(hover:none)").matches;
+ if(reduce||!touch)return;
+ const vivos=[...document.querySelectorAll(".cifra,.frase,.caja")];
+ const pulso=(e,ms)=>{e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),ms||1400)};
+ vivos.forEach(e=>e.addEventListener("click",()=>pulso(e),{passive:true}));
+ if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const e=x.target,i=vivos.indexOf(e);setTimeout(()=>pulso(e,1100),900+(i%4)*220);o.unobserve(e)}}),{threshold:.6});vivos.forEach(e=>o.observe(e))}
 })();
 </script>
 

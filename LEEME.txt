@@ -12,3 +12,8 @@ V3: logo VXS en la barra, boton Cotiza con guino, pie con logo completo.
 V4: logo del inicio con latido, boton Cotiza en rojo, pie simple con VXS.
 V5: bola disco en el logo del inicio, flor en la barra, VXS rojo en el pie.
 V6: logo del inicio gira, nombre que sale del logo de la barra, estrellas del pie giran.
+
+V7: mensajes de WhatsApp y correo con emojis y bloque de analisis gratis (polvo, pepa, papel, flores), recuadros y estrellas animados (tambien en celular), nuevos aliadxs.
+V8: selector de idioma (espanol, ingles, portugues, aleman y frances) con banderas, mensajes traducidos, bloque de analisis gratuito los viernes en la Dulceria, recuadros con animacion leve, nuevos aliadxs.
+V9: banderas mixtas (EE. UU./Reino Unido y Portugal/Brasil), traducciones revisadas, un solo emoji en el aporte voluntario, estrella entre las cuentas de Instagram.
+V10: bandera de Brasil para portugues, estrella blanca entre las cuentas de Instagram.
