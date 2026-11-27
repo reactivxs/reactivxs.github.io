@@ -19,3 +19,4 @@ V9: banderas mixtas (EE. UU./Reino Unido y Portugal/Brasil), traducciones revisa
 V10: bandera de Brasil para portugues, estrella blanca entre las cuentas de Instagram.
 V11: WhatsApp en computador abre WhatsApp Web directo y con simbolos de texto (sin signos raros); direccion de la Dulceria en los mensajes.
 V12: en computador, el boton de WhatsApp pregunta si abrir WhatsApp Web o la app (sin abrir nada antes de elegir).
+V13: el titulo se ajusta solo al ancho en cualquier idioma (frances, aleman, etc.), la foto del inicio queda en la misma posicion en todos los idiomas y los textos largos parten bien en celular.
