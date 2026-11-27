@@ -255,6 +255,12 @@ details[open]>:not(summary){animation:fade .35s ease both}
  .cifra,.frase,.caja,.cifra::after,.frase::after,.caja::after{transition:none}
 }
 .sep.ig{background:var(--blanco)}
+.wa-modal{position:fixed;inset:0;z-index:60;background:rgba(11,10,20,.78);display:grid;place-items:center;padding:16px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .2s ease both}
+.wa-box{background:var(--ink);border:2px solid var(--lima);box-shadow:8px 8px 0 rgba(0,0,0,.5);padding:20px;max-width:440px;width:100%;display:grid;gap:14px}
+.wa-box h3{color:var(--lima);font-size:20px}
+.wa-box .btns .cta{flex:1 1 180px}
+.wa-nota{font-size:12.5px;opacity:.8}
+.wa-box .copy{justify-self:start}
 </style>
 
 </head>
@@ -357,6 +363,12 @@ details[open]>:not(summary){animation:fade .35s ease both}
   <p class="legal" id="legal">© 2026 Reactivxs, reducción de riesgos y daños. Todos los derechos reservados.</p>
 </div></footer>
 
+<div class="wa-modal" id="waModal" hidden role="dialog" aria-modal="true" aria-labelledby="waT"><div class="wa-box">
+  <h3 id="waT">¿Dónde quieres abrir WhatsApp?</h3>
+  <div class="btns"><a class="cta alt" id="waWeb" href="#" target="_blank" rel="noopener">WhatsApp Web</a><a class="cta" id="waApp" href="#">App</a></div>
+  <p class="wa-nota" id="waNota"></p>
+  <button class="copy" id="waX" type="button">Cerrar</button>
+</div></div>
 <div class="bar"><div class="row">
   <small id="resumen">Suma servicios para armar tu combo.</small>
   <a class="cta alt" id="cta" href="https://wa.me/573235231396" target="_blank" rel="noopener">WhatsApp</a>
@@ -375,8 +387,10 @@ es:{
  res_empty:"Suma servicios para armar tu combo.",res_combo:"Tu combo: ",svc1:"servicio",svcN:"servicios",an_gratis:"análisis gratis",
  res2_def:"El mensaje ya va escrito. Solo completas tus datos y envías.",res2_sel:"Tu mensaje ya incluye: {x}. Solo completas tus datos y envías.",
  copied:"Copiado",legal:"© {y} Reactivxs, reducción de riesgos y daños. Todos los derechos reservados.",
+ wa_q:"¿Dónde quieres abrir WhatsApp?",wa_app:"App de WhatsApp",wa_nota:"Si no tienes la app instalada en este computador, usa WhatsApp Web.",wa_x:"Cerrar",
  m:{hola:"Hola Reactivxs 💜",cot_sel:"Quiero cotizar estos servicios:",cot_def:"Quiero cotizar sus servicios.",proyecto:"📌 Proyecto u organización: ",fecha:"📅 Fecha: ",lugar:"📍 Lugar: ",asist:"👥 Asistentes aprox.: ",mas:"💬 Más detalles: ",
   an_q:"🧪 ¿Quieres analizar una sustancia?",an_sel:"Quiero analizar: ",an_opts:"polvo / pepa / papel / flores (deja la que aplique)",
+  an_dir:"📍 Viernes de Dulcería: Calle 4c #35-15, Green House, Cali",
   an_note:"(El servicio de análisis es totalmente gratuito, todos los viernes en nuestra Dulcería 🍬. Si quieres darnos un aporte voluntario, te lo recibimos con todo el cocoro, oís 💖)",
   gracias:"¡Gracias! 💜",subject:"💜 Quiero cotizar con Reactivxs",lower:true}
 },
@@ -402,8 +416,10 @@ en:{
  legal:"© {y} Reactivxs, harm reduction. All rights reserved.",bar_mail:"Email",
  res_empty:"Add services to build your bundle.",res_combo:"Your bundle: ",svc1:"service",svcN:"services",an_gratis:"free testing",
  res2_def:"The message is already written. Just fill in your details and send.",res2_sel:"Your message already includes: {x}. Just fill in your details and send.",
+ wa_q:"Where do you want to open WhatsApp?",wa_app:"WhatsApp app",wa_nota:"If the app isn't installed on this computer, use WhatsApp Web.",wa_x:"Close",
  m:{hola:"Hi Reactivxs 💜",cot_sel:"I'd like a quote for these services:",cot_def:"I'd like a quote for your services.",proyecto:"📌 Project or organization: ",fecha:"📅 Date: ",lugar:"📍 Place: ",asist:"👥 Approx. attendees: ",mas:"💬 More details: ",
   an_q:"🧪 Want to test a substance?",an_sel:"I want to test: ",an_opts:"powder / pill / blotter / flower (keep the one that applies)",
+  an_dir:"📍 Dulcería Fridays: Calle 4c #35-15, Green House, Cali, Colombia",
   an_note:"(Testing is completely free, every Friday at our Dulcería 🍬. If you'd like to make a voluntary contribution, we'll take it with lots of love 💖)",
   gracias:"Thank you! 💜",subject:"💜 Quote request for Reactivxs",lower:true},
  S:[["Community cannabis analysis protocol","Our own five-step protocol: organoleptic review, moisture meter, UV light, microscope and colorimetry, with advice tailored to each person.","Know what's in the cannabis you use, with a one-of-a-kind method, and decide with information, without judgment.","People who use cannabis, events, clubs and cannabis collectives"],
@@ -447,8 +463,10 @@ pt:{
  legal:"© {y} Reactivxs, redução de riscos e danos. Todos os direitos reservados.",bar_mail:"E-mail",
  res_empty:"Some serviços para montar seu combo.",res_combo:"Seu combo: ",svc1:"serviço",svcN:"serviços",an_gratis:"análise grátis",
  res2_def:"A mensagem já vai escrita. É só completar seus dados e enviar.",res2_sel:"Sua mensagem já inclui: {x}. É só completar seus dados e enviar.",
+ wa_q:"Onde você quer abrir o WhatsApp?",wa_app:"App do WhatsApp",wa_nota:"Se o app não estiver instalado neste computador, use o WhatsApp Web.",wa_x:"Fechar",
  m:{hola:"Oi, Reactivxs 💜",cot_sel:"Quero um orçamento destes serviços:",cot_def:"Quero um orçamento dos seus serviços.",proyecto:"📌 Projeto ou organização: ",fecha:"📅 Data: ",lugar:"📍 Local: ",asist:"👥 Público aprox.: ",mas:"💬 Mais detalhes: ",
   an_q:"🧪 Quer analisar uma substância?",an_sel:"Quero analisar: ",an_opts:"pó / comprimido / selo / flores (deixe o que se aplica)",
+  an_dir:"📍 Sextas de Dulcería: Calle 4c #35-15, Green House, Cali, Colômbia",
   an_note:"(A análise é totalmente gratuita, todas as sextas na nossa Dulcería 🍬. Se quiser nos dar uma contribuição voluntária, a gente recebe de coração 💖)",
   gracias:"Valeu! 💜",subject:"💜 Pedido de orçamento para a Reactivxs",lower:true},
  S:[["Protocolo comunitário de análise de cannabis","Protocolo próprio em cinco etapas: organoléptico, medidor de umidade, luz UV, microscópio e colorimetria, com orientação sob medida para cada pessoa.","Saber o que há na cannabis que você usa, com uma metodologia única, e decidir com informação, sem julgamentos.","Pessoas usuárias, eventos, clubes e coletivos canábicos"],
@@ -492,8 +510,10 @@ de:{
  legal:"© {y} Reactivxs, Schadensminderung. Alle Rechte vorbehalten.",bar_mail:"E-Mail",
  res_empty:"Füge Leistungen hinzu, um dein Paket zu bauen.",res_combo:"Dein Paket: ",svc1:"Leistung",svcN:"Leistungen",an_gratis:"kostenlose Analyse",
  res2_def:"Die Nachricht ist schon geschrieben. Ergänze nur deine Angaben und schick sie ab.",res2_sel:"Deine Nachricht enthält schon: {x}. Ergänze nur deine Angaben und schick sie ab.",
+ wa_q:"Wo möchtest du WhatsApp öffnen?",wa_app:"WhatsApp-App",wa_nota:"Wenn die App auf diesem Computer nicht installiert ist, nutze WhatsApp Web.",wa_x:"Schließen",
  m:{hola:"Hallo Reactivxs 💜",cot_sel:"Ich hätte gern ein Angebot für diese Leistungen:",cot_def:"Ich hätte gern ein Angebot für eure Leistungen.",proyecto:"📌 Projekt oder Organisation: ",fecha:"📅 Datum: ",lugar:"📍 Ort: ",asist:"👥 Ungefähre Teilnehmerzahl: ",mas:"💬 Weitere Details: ",
   an_q:"🧪 Willst du eine Substanz testen lassen?",an_sel:"Ich möchte testen lassen: ",an_opts:"Pulver / Pille / Pappe / Blüten (lass stehen, was passt)",
+  an_dir:"📍 Dulcería-Freitage: Calle 4c #35-15, Green House, Cali, Kolumbien",
   an_note:"(Die Analyse ist komplett kostenlos, jeden Freitag in unserer Dulcería 🍬. Wenn du uns mit einem freiwilligen Beitrag unterstützen willst, nehmen wir das von Herzen an 💖)",
   gracias:"Danke! 💜",subject:"💜 Anfrage an Reactivxs",lower:false},
  S:[["Gemeinschaftliches Cannabis-Analyseprotokoll","Eigenes Protokoll in fünf Schritten: Sinnesprüfung, Feuchtigkeitsmesser, UV-Licht, Mikroskop und Farbtest, mit Beratung, die auf jede Person zugeschnitten ist.","Wissen, was in deinem Cannabis steckt, mit einer einzigartigen Methode, und informiert entscheiden, ohne Urteil.","Konsumierende, Events, Clubs und Cannabis-Kollektive"],
@@ -537,8 +557,10 @@ fr:{
  legal:"© {y} Reactivxs, réduction des risques. Tous droits réservés.",bar_mail:"E-mail",
  res_empty:"Ajoute des services pour composer ton combo.",res_combo:"Ton combo : ",svc1:"service",svcN:"services",an_gratis:"analyse gratuite",
  res2_def:"Le message est déjà écrit. Complète tes infos et envoie.",res2_sel:"Ton message inclut déjà : {x}. Complète tes infos et envoie.",
+ wa_q:"Où veux-tu ouvrir WhatsApp ?",wa_app:"Appli WhatsApp",wa_nota:"Si l'appli n'est pas installée sur cet ordinateur, utilise WhatsApp Web.",wa_x:"Fermer",
  m:{hola:"Bonjour Reactivxs 💜",cot_sel:"J'aimerais un devis pour ces services :",cot_def:"J'aimerais un devis pour vos services.",proyecto:"📌 Projet ou organisation : ",fecha:"📅 Date : ",lugar:"📍 Lieu : ",asist:"👥 Nombre de personnes (environ) : ",mas:"💬 Plus de détails : ",
   an_q:"🧪 Tu veux faire analyser une substance ?",an_sel:"Je veux analyser : ",an_opts:"poudre / cachet / buvard / fleurs (garde ce qui s'applique)",
+  an_dir:"📍 Les vendredis de la Dulcería : Calle 4c #35-15, Green House, Cali, Colombie",
   an_note:"(L'analyse est entièrement gratuite, tous les vendredis à notre Dulcería 🍬. Si tu veux nous faire un don libre, on le reçoit de tout cœur 💖)",
   gracias:"Merci ! 💜",subject:"💜 Demande de devis pour Reactivxs",lower:true},
  S:[["Protocole communautaire d'analyse du cannabis","Protocole maison en cinq étapes : examen organoleptique, humidimètre, lumière UV, microscope et colorimétrie, avec un accompagnement adapté à chaque personne.","Savoir ce que contient le cannabis que tu consommes, grâce à une méthode unique, et décider en connaissance de cause, sans jugement.","Personnes usagères, événements, clubs et collectifs cannabiques"],
@@ -627,9 +649,16 @@ function combo(){
  const partes=[];if(n)partes.push(`${n} ${n===1?tr("svc1"):tr("svcN")}`);if(tipos.length)partes.push(tr("an_gratis"));
  $("resumen").textContent=partes.length?tr("res_combo")+partes.join(" + "):tr("res_empty");
  $("resumen2").textContent=n?tr("res2_sel").replace("{x}",sel.join(", ")):tr("res2_def");
- const lineas=[m.hola,"",n?m.cot_sel:m.cot_def,...sel.map(x=>"• "+x),"",m.proyecto,m.fecha,m.lugar,m.asist,m.mas,"",m.an_q,tipos.length?m.an_sel+tipos.join(", "):m.an_sel+m.an_opts,m.an_note,"",m.gracias];
- const w="https://wa.me/573235231396?text="+encodeURIComponent(lineas.join("\n"));
- $("cta").href=w;$("wa2").href=w;
+ const lineas=[m.hola,"",n?m.cot_sel:m.cot_def,...sel.map(x=>"• "+x),"",m.proyecto,m.fecha,m.lugar,m.asist,m.mas,"",m.an_q,tipos.length?m.an_sel+tipos.join(", "):m.an_sel+m.an_opts,m.an_dir,m.an_note,"",m.gracias];
+ const texto=lineas.join("\n");
+ /* WhatsApp Web daña los emojis al pasar por wa.me: en computador se abre web.whatsapp.com directo y con símbolos de texto que siempre se ven bien */
+ const pc=!matchMedia("(pointer:coarse)").matches;
+ const plano=t=>t.replace(/ ?🍬/gu,"").replace(/[💜💖]/gu,"♥").replace(/[📌📅📍👥💬]/gu,"▸").replace(/🧪/gu,"✦");
+ const web="https://web.whatsapp.com/send?phone=573235231396&text="+encodeURIComponent(plano(texto));
+ const w=pc?web:"https://wa.me/573235231396?text="+encodeURIComponent(texto);
+ $("waWeb").href=web;$("waApp").href="whatsapp://send?phone=573235231396&text="+encodeURIComponent(texto);
+ /* en computador el botón no lleva enlace directo: así nada abre WhatsApp Web antes de que la persona elija */
+ ["cta","wa2"].forEach(id=>{const x=$(id);if(pc){x.href="#whatsapp";x.removeAttribute("target");x.removeAttribute("rel");x.setAttribute("aria-haspopup","dialog")}else{x.href=w;x.target="_blank";x.rel="noopener";x.removeAttribute("aria-haspopup")}});
  const mailto="mailto:luladaderrd@gmail.com?subject="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(lineas.join("\r\n"));
  const gmail="https://mail.google.com/mail/?view=cm&fs=1&to=luladaderrd@gmail.com&su="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(lineas.join("\n"));
  $("mailCel").href=mailto;$("mailPc").href=gmail;
@@ -642,6 +671,7 @@ function idioma(l){
  document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;e.innerHTML=(l==="es"||T[l][k]===undefined)?ES[k]:T[l][k]});
  $("profs").innerHTML=tr("profs").join(" "+SEP+" ");
  $("legal").textContent=tr("legal").replace("{y}",new Date().getFullYear());
+ $("waT").textContent=tr("wa_q");$("waApp").textContent=tr("wa_app");$("waNota").textContent=tr("wa_nota");$("waX").textContent=tr("wa_x");
  pintarServicios();pintarPrincipios();pintarAliados();pintarChips();combo();
  $("langBtn").querySelector("use").setAttribute("href","#f-"+l);$("langBtn").querySelector(".lc").textContent=l.toUpperCase();
  document.querySelectorAll("#langMenu button").forEach(b=>b.setAttribute("aria-current",b.dataset.l===l));
@@ -662,6 +692,17 @@ if(!inicial){const nav=(navigator.language||"es").slice(0,2).toLowerCase();inici
 idioma(inicial);
 $("copy").addEventListener("click",()=>{const b=$("copy");
  navigator.clipboard.writeText($("mail").textContent).then(()=>{b.textContent=tr("copied")},()=>{const r=document.createRange();r.selectNodeContents($("mail"));const s=getSelection();s.removeAllRanges();s.addRange(r)})});
+
+(function(){
+ const modal=$("waModal");let antes=null;
+ const cerrar=()=>{modal.hidden=true;if(antes)antes.focus()};
+ const abrir=e=>{if(matchMedia("(pointer:coarse)").matches)return;e.preventDefault();e.stopPropagation();antes=e.currentTarget;modal.hidden=false;$("waWeb").focus()};
+ ["cta","wa2"].forEach(id=>$(id).addEventListener("click",abrir));
+ $("waX").addEventListener("click",cerrar);
+ modal.addEventListener("click",e=>{if(e.target===modal)cerrar()});
+ ["waWeb","waApp"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(cerrar,150)));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)cerrar()});
+})();
 
 /* ===== v2: movimiento sobrio ===== */
 (function(){

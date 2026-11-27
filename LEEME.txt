@@ -17,3 +17,5 @@ V7: mensajes de WhatsApp y correo con emojis y bloque de analisis gratis (polvo,
 V8: selector de idioma (espanol, ingles, portugues, aleman y frances) con banderas, mensajes traducidos, bloque de analisis gratuito los viernes en la Dulceria, recuadros con animacion leve, nuevos aliadxs.
 V9: banderas mixtas (EE. UU./Reino Unido y Portugal/Brasil), traducciones revisadas, un solo emoji en el aporte voluntario, estrella entre las cuentas de Instagram.
 V10: bandera de Brasil para portugues, estrella blanca entre las cuentas de Instagram.
+V11: WhatsApp en computador abre WhatsApp Web directo y con simbolos de texto (sin signos raros); direccion de la Dulceria en los mensajes.
+V12: en computador, el boton de WhatsApp pregunta si abrir WhatsApp Web o la app (sin abrir nada antes de elegir).
