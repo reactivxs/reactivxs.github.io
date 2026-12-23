@@ -7,13 +7,14 @@
 <meta name="description" content="Organización caleña que construye estrategias de cuidado en torno al uso de sustancias. Conoce nuestros servicios, arma tu combo y cotiza.">
 <meta name="theme-color" content="#0b0a14">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://reactivxs.github.io/">
-<meta property="og:image" content="https://reactivxs.github.io/fotos/og.jpg">
+<meta property="og:url" content="https://reactivxs.org/">
+<meta property="og:image" content="https://reactivxs.org/fotos/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://reactivxs.github.io/">
+<link rel="canonical" href="https://reactivxs.org/">
+<script>if(location.hostname.endsWith("github.io")){var im=new Image();im.onload=function(){location.replace("https://reactivxs.org"+location.pathname+location.search+location.hash)};im.src="https://reactivxs.org/fotos/flor.png?"+Date.now()}</script>
 <meta property="og:title" content="Reactivxs | El cuidado es revolución">
 <meta property="og:description" content="Servicios de reducción de riesgos y daños en Cali. Arma tu combo y cotiza.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -271,6 +272,18 @@ h2,h3,summary,.svc label{hyphens:auto;overflow-wrap:break-word}
 .js .foto.rv img{transform:scale(1.045);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .js .foto.rv.vis img{transform:none}
 @media (prefers-reduced-motion:reduce){.js .foto.rv img{transform:none;transition:none}}
+.links a.nav-app::after{background:var(--rojo)}
+.burbuja{position:fixed;z-index:19;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--bar-h,70px) + 14px);display:flex;align-items:center;max-width:calc(100vw - 32px);background:var(--ink);color:var(--blanco);border:2px solid var(--blanco);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(14px) scale(.92);transform-origin:100% 100%;transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.3,.4,1),visibility 0s linear .45s}
+.burbuja.ver{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.burbuja a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 2px 8px 16px;color:inherit;text-decoration:none;font-family:var(--display);font-weight:900;font-size:13px;line-height:1.15;letter-spacing:.02em}
+.burbuja .star{width:16px;height:16px;flex:none;background:var(--rojo)}
+.burbuja button{width:44px;height:44px;flex:none;padding:0;border:0;background:none;color:inherit;font:700 20px/1 var(--display);cursor:pointer;border-radius:50%}
+.burbuja a:focus-visible,.burbuja button:focus-visible{outline:2px solid var(--blanco);outline-offset:-4px;border-radius:999px}
+.burbuja .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.burbuja a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}}
+@media (prefers-reduced-motion:reduce){.burbuja,.burbuja.ver{transform:none;transition:none}}
+@media print{.burbuja{display:none}}
+@media (max-width:700px){.links a.nav-app{position:sticky;right:0;z-index:1;background:#0b0a14;box-shadow:-14px 0 12px #0b0a14}}
 </style>
 
 </head>
@@ -284,7 +297,7 @@ h2,h3,summary,.svc label{hyphens:auto;overflow-wrap:break-word}
 </svg>
 <nav class="top" aria-label="Principal"><div class="row">
   <a class="brand" id="brand" href="#top" aria-label="Reactivxs"><img src="fotos/flor.png" alt="" width="38" height="38"><span class="nombre" aria-hidden="true"><b>REACTIVXS</b></span></a>
-  <div class="links"><a href="#sec-servicios" data-i18n="nav1">Servicios</a><a href="#sec-trabajo" data-i18n="nav2">Principios</a><a href="#sec-aliadxs" data-i18n="nav3">Aliadxs</a></div>
+  <div class="links"><a href="#sec-servicios" data-i18n="nav1">Servicios</a><a href="#sec-trabajo" data-i18n="nav2">Principios</a><a href="#sec-aliadxs" data-i18n="nav3">Aliadxs</a><a class="nav-app" href="https://reactivxs.org/intervencion/" data-i18n="nav4">Intervención</a></div>
   <a class="cta navcta" href="#cotizar" data-i18n="cta">Cotizá</a>
   <div class="lang">
     <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Idioma / Language"><svg class="flag" aria-hidden="true"><use href="#f-es"/></svg><span class="lc">ES</span></button>
@@ -379,6 +392,10 @@ h2,h3,summary,.svc label{hyphens:auto;overflow-wrap:break-word}
   <p class="wa-nota" id="waNota"></p>
   <button class="copy" id="waX" type="button">Cerrar</button>
 </div></div>
+<div class="burbuja" id="burbuja">
+  <a href="https://reactivxs.org/intervencion/"><span class="star" aria-hidden="true"></span><span data-i18n="ap_t">App de análisis</span></a>
+  <button type="button" id="burbujaX"><span aria-hidden="true">×</span><span class="oculto" data-i18n="ap_x">Cerrar</span></button>
+</div>
 <div class="bar"><div class="row">
   <small id="resumen">Suma servicios para armar tu combo.</small>
   <a class="cta alt" id="cta" href="https://wa.me/573235231396" target="_blank" rel="noopener">WhatsApp</a>
@@ -406,7 +423,7 @@ es:{
 },
 en:{
  title:"Reactivxs | Harm reduction services",
- nav1:"Services",nav2:"Principles",nav3:"Allies",cta:"Quote",tagmid:"HARM REDUCTION",h1:"Care is revolution",
+ nav1:"Services",nav2:"Principles",nav3:"Allies",nav4:"Intervention",ap_t:"Drug checking app",ap_x:"Close",cta:"Quote",tagmid:"HARM REDUCTION",h1:"Care is revolution",
  intro:"We are an organization from Cali, Colombia, that builds <b>care strategies around the use of psychoactive substances</b>, with a technical and community approach. We work in nightlife, on the street, in universities, institutions and community spaces.",
  c1:"years on the ground",c2:"interventions",c3:"people on the team",
  profs:["Doctors","Psychologists","Communicators","Chemists and pharmacists"],
@@ -453,7 +470,7 @@ en:{
 },
 pt:{
  title:"Reactivxs | Serviços de redução de riscos e danos",
- nav1:"Serviços",nav2:"Princípios",nav3:"Aliades",cta:"Orçar",tagmid:"REDUÇÃO DE RISCOS E DANOS",h1:"O cuidado é revolução",
+ nav1:"Serviços",nav2:"Princípios",nav3:"Aliades",nav4:"Intervenção",ap_t:"App de análise",ap_x:"Fechar",cta:"Orçar",tagmid:"REDUÇÃO DE RISCOS E DANOS",h1:"O cuidado é revolução",
  intro:"Somos uma organização de Cali, na Colômbia, que constrói <b>estratégias de cuidado em torno do uso de substâncias psicoativas</b>, com um enfoque técnico e comunitário. Atuamos na noite, na rua, em universidades, instituições e espaços comunitários.",
  c1:"anos no território",c2:"intervenções",c3:"pessoas na equipe",
  profs:["Médicxs","Psicólogxs","Comunicadorxs","Químicxs e farmacêuticxs"],
@@ -500,7 +517,7 @@ pt:{
 },
 de:{
  title:"Reactivxs | Schadensminderung",
- nav1:"Leistungen",nav2:"Werte",nav3:"Netzwerk",cta:"Anfrage",tagmid:"SCHADENSMINDERUNG",h1:"Care ist Revolution",
+ nav1:"Leistungen",nav2:"Werte",nav3:"Netzwerk",nav4:"Intervention",ap_t:"Drug-Checking-App",ap_x:"Schließen",cta:"Anfrage",tagmid:"SCHADENSMINDERUNG",h1:"Care ist Revolution",
  intro:"Wir sind eine Organisation aus Cali, Kolumbien, die <b>Care-Strategien rund um den Konsum psychoaktiver Substanzen</b> entwickelt, mit technischem und gemeinschaftlichem Ansatz. Wir arbeiten im Nachtleben, auf der Straße, an Universitäten, in Institutionen und Community-Räumen.",
  c1:"Jahre vor Ort",c2:"Einsätze",c3:"Menschen im Team",
  profs:["Ärzt*innen","Psycholog*innen","Kommunikator*innen","Chemiker*innen und Pharmazeut*innen"],
@@ -547,7 +564,7 @@ de:{
 },
 fr:{
  title:"Reactivxs | Services de réduction des risques",
- nav1:"Services",nav2:"Principes",nav3:"Allié·es",cta:"Devis",tagmid:"RÉDUCTION DES RISQUES",h1:"Prendre soin, c'est révolutionnaire",
+ nav1:"Services",nav2:"Principes",nav3:"Allié·es",nav4:"Intervention",ap_t:"Appli d'analyse",ap_x:"Fermer",cta:"Devis",tagmid:"RÉDUCTION DES RISQUES",h1:"Prendre soin, c'est révolutionnaire",
  intro:"Nous sommes une organisation de Cali, en Colombie, qui construit des <b>stratégies de soin autour de l'usage de substances psychoactives</b>, avec une approche technique et communautaire. Nous travaillons dans la fête, dans la rue, dans les universités, les institutions et les espaces communautaires.",
  c1:"ans sur le terrain",c2:"interventions",c3:"personnes dans l'équipe",
  profs:["Médecins","Psychologues","Communicant·es","Chimistes et pharmacien·nes"],
@@ -771,6 +788,24 @@ $("copy").addEventListener("click",()=>{const b=$("copy");
  const pulso=(e,ms)=>{e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),ms||1400)};
  vivos.forEach(e=>e.addEventListener("click",()=>pulso(e),{passive:true}));
  if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const e=x.target,i=vivos.indexOf(e);setTimeout(()=>pulso(e,1100),900+(i%4)*220);o.unobserve(e)}}),{threshold:.6});vivos.forEach(e=>o.observe(e))}
+})();
+/* Burbuja de la app: sale a los 4 s, dura 20 s, vuelve cada minuto, maximo 3 veces por visita */
+(function(){
+ const b=$("burbuja"),bar=document.querySelector(".bar"),cot=$("cotizar"),PRIMERA=4000,DURA=20000,CADA=60000,MAX=3;
+ let n=0,t,enCot=false;
+ const leer=()=>{try{return sessionStorage.getItem("rx-app")}catch(e){return null}},guardar=()=>{try{sessionStorage.setItem("rx-app","1")}catch(e){}};
+ if(leer())return;
+ const alto=()=>b.style.setProperty("--bar-h",bar.offsetHeight+"px");alto();
+ if("ResizeObserver" in window)new ResizeObserver(alto).observe(bar);
+ const esconder=()=>b.classList.remove("ver"),luego=(f,ms)=>{clearTimeout(t);t=setTimeout(f,ms)};
+ const ocupado=()=>document.hidden||enCot||!$("waModal").hidden||$("langBtn").getAttribute("aria-expanded")==="true";
+ const cerrar=()=>{if(b.matches(":hover")||b.contains(document.activeElement)){luego(cerrar,2000);return}esconder();if(n<MAX)luego(salir,CADA)};
+ const salir=()=>{if(ocupado()){luego(salir,4000);return}n++;b.classList.add("ver");luego(cerrar,DURA)};
+ const fin=()=>{clearTimeout(t);esconder();guardar()};
+ $("burbujaX").addEventListener("click",fin);
+ b.querySelector("a").addEventListener("click",fin);
+ if("IntersectionObserver" in window)new IntersectionObserver(es=>{enCot=es[es.length-1].isIntersecting;if(enCot&&b.classList.contains("ver")){esconder();if(n<MAX)luego(salir,CADA);else clearTimeout(t)}},{rootMargin:"0px 0px -25% 0px"}).observe(cot);
+ luego(salir,PRIMERA);
 })();
 </script>
 
