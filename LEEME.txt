@@ -1,7 +1,7 @@
 REACTIVXS · sitio listo para GitHub Pages
 Contenido: index.html + carpeta fotos/. Sube TODO tal cual a la raíz del repositorio reactivxs.github.io
 Tipografía: títulos Inter Tight (gruesa) y cuerpo Source Code Pro, ambas desde Google Fonts: se ven igual en todos los dispositivos.
-Si usan dominio propio, cambia reactivxs.github.io por el dominio en index.html (og:url, og:image y canonical).
+El dominio propio (reactivxs.org) ya esta puesto en index.html (og:url, og:image y canonical).
 
 ICONO DE LA PESTAÑA: favicon.ico, favicon-32.png, icon-192.png, icon-512.png y apple-touch-icon.png
 van en la misma carpeta que index.html (subelos todos al repositorio).
@@ -21,3 +21,5 @@ V11: WhatsApp en computador abre WhatsApp Web directo y con simbolos de texto (s
 V12: en computador, el boton de WhatsApp pregunta si abrir WhatsApp Web o la app (sin abrir nada antes de elegir).
 V13: el titulo se ajusta solo al ancho en cualquier idioma (frances, aleman, etc.), la foto del inicio queda en la misma posicion en todos los idiomas y los textos largos parten bien en celular.
 V14: el servicio "Zona de recuperacion" ahora se llama "Zona de cuidados" en los 5 idiomas (Care zone, Zona de cuidados, Care-Zone, Zone de soin). Las fotos entran con un zoom suave al aparecer y respetan la opcion de reducir movimiento.
+V15: el sitio pasa al dominio reactivxs.org (Cloudflare Pages). Nueva pestana "Intervencion" en el menu (despues de Aliadxs) y boton "Abrir la app de analisis", los dos llevan a reactivxs.org/intervencion/.
+V18: el boton de la app sale del bloque de cotizacion. Ahora es una burbuja pequena "App de analisis" que aparece de vez en cuando (a los 4 segundos, dura 20, vuelve cada minuto, maximo 3 veces por visita) y se puede cerrar. No sale sobre la parte de cotizar. La pestana "Intervencion" sigue en el menu. Si alguien entra por reactivxs.github.io pasa a reactivxs.org solo cuando el sitio nuevo ya este montado alla.
